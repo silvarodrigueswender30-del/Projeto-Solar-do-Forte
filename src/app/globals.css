@@ -1,0 +1,463 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@theme inline {
+  --font-display: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+
+  /* Camada 3: Tokens semanticos expostos no Tailwind v4 */
+  --color-bg: var(--ita-color-bg);
+  --color-bg-surface: var(--ita-color-bg-surface);
+  --color-bg-surface-secondary: var(--ita-color-bg-surface-secondary);
+  --color-bg-surface-recessed: var(--ita-color-bg-surface-recessed);
+  --color-bg-inverse: var(--ita-color-bg-inverse);
+  --color-bg-inverse-elevated: var(--ita-color-bg-inverse-elevated);
+  --color-bg-fill-primary: var(--ita-color-bg-fill-primary);
+  --color-bg-fill-accent: var(--ita-color-bg-fill-accent);
+  --color-text-primary: var(--ita-color-text-primary);
+  --color-text-secondary: var(--ita-color-text-secondary);
+  --color-text-inverse: var(--ita-color-text-inverse);
+  --color-border-primary: var(--ita-color-border-primary);
+  --color-focus: var(--ita-color-focus);
+}
+
+html {
+  scroll-behavior: auto;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  --header-h: 77px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Foco visivel de acessibilidade WCAG AA — --dourado-areia em todo elemento interativo */
+:focus-visible {
+  outline: 2px solid var(--dourado-areia);
+  outline-offset: 2px;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 12px;
+  z-index: 1000;
+  padding: 12px 20px;
+  border-radius: 9999px;
+  background: var(--bg-dark);
+  color: var(--text-inverse);
+  font-weight: 600;
+}
+.skip-link:focus {
+  left: 16px;
+}
+
+/* Hero keyframe animations (GPU compositor-only, opacity: 1 no SSR para proteger LCP e no-JS) */
+@keyframes hero-line-rise {
+  0% {
+    transform: translate3d(0, 108%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-control-rise {
+  0% {
+    transform: translate3d(0, 26px, 0) scale(0.92);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes hero-card-zoom {
+  0% {
+    transform: scale(1.24);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.hero-line {
+  display: block;
+  will-change: transform;
+  animation: hero-line-rise 950ms var(--ease-editorial) both;
+  animation-delay: var(--line-delay, 0ms);
+}
+
+.hero-control-enter {
+  will-change: transform;
+  animation: hero-control-rise 900ms var(--ease-editorial) both;
+  animation-delay: var(--ctrl-delay, 0ms);
+}
+
+.hero-card-zoom {
+  will-change: transform;
+  animation: hero-card-zoom 1200ms var(--ease-editorial) both;
+  animation-delay: 140ms;
+}
+
+/* Marquee GPU continuo */
+@keyframes itamambuca-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: itamambuca-marquee var(--marquee-duration, 26s) linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Mosaic grid responsivo fiel as medidas */
+.mosaic-grid {
+  display: flex;
+  gap: 8px;
+}
+
+.mosaic-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: calc(20% - 6.4px);
+}
+
+@media screen and (min-width: 1241px) {
+  .mosaic-col:nth-child(1) {
+    padding-top: 230px;
+  }
+  .mosaic-col:nth-child(3) {
+    padding-top: 95px;
+  }
+  .mosaic-col:nth-child(5) {
+    padding-top: 230px;
+  }
+}
+
+@media screen and (max-width: 1240px) {
+  .mosaic-grid {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .mosaic-col {
+    width: calc(33.3333% - 5.33px);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .mosaic-col {
+    width: calc(50% - 4px);
+  }
+}
+
+/* Accordion height smooth */
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms ease-in-out;
+}
+.faq-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.faq-panel-inner {
+  overflow: hidden;
+}
+
+/* Preloader leve CSS puro */
+@keyframes preloader-exit {
+  0%,
+  55% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, -120%, 0);
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.preloader-banner {
+  animation: preloader-exit 650ms var(--ease-smooth) forwards;
+}
+
+/* Prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .preloader-banner {
+    display: none !important;
+  }
+  .marquee-track,
+  .hero-line,
+  .hero-control-enter,
+  .hero-card-zoom {
+    animation: none !important;
+    transform: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Textos provisorios marcados com data-pendente visiveis somente em ?revisao=1 */
+.data-pendente {
+  display: none;
+}
+
+html[data-revisao="1"] .data-pendente {
+  display: inline;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
+/* =========================================================
+ * HERO — OVERLAY PRETO NEUTRO DIRECIONAL + BOTÕES OFICIAIS
+ * ========================================================= */
+.solar-hero-root {
+  position: relative;
+  isolation: isolate;
+}
+
+.solar-hero-root::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    /* topo: sustenta a logo e o header */
+    linear-gradient(180deg, rgba(0, 0, 0, 0.70) 0%, rgba(0, 0, 0, 0.34) 16%, rgba(0, 0, 0, 0) 38%),
+    /* base: sustenta os botões e textos de apoio */
+    linear-gradient(0deg, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.48) 26%, rgba(0, 0, 0, 0) 56%),
+    /* lateral esquerda: sustenta o título sobre a fachada clara */
+    linear-gradient(90deg, rgba(0, 0, 0, 0.66) 0%, rgba(0, 0, 0, 0.30) 46%, rgba(0, 0, 0, 0) 80%),
+    /* apoio localizado atrás da logo */
+    radial-gradient(50% 40% at 8% 10%, rgba(0, 0, 0, 0.50), rgba(0, 0, 0, 0)),
+    /* véu uniforme leve */
+    linear-gradient(0deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.08));
+}
+
+/* toque de luz suave para o vídeo não ficar lavado */
+.solar-hero-root::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(120% 70% at 50% 108%, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 60%);
+}
+
+.solar-hero-root > *:not(.solar-hero-bg) {
+  position: relative;
+  z-index: 3;
+}
+
+.hero-logo {
+  height: 96px;
+  width: auto;
+  filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.60));
+}
+
+@media (max-width: 768px) {
+  .hero-logo {
+    height: 64px;
+  }
+}
+
+.hero-sub {
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.5;
+  max-width: 46ch;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 16px rgba(0, 0, 0, 0.60);
+}
+
+.hero-btn-glass {
+  background: rgba(255, 255, 255, 0.20);
+  color: #fff;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+.hero-btn-glass:hover {
+  background: rgba(255, 255, 255, 0.28);
+  border-color: var(--dourado-areia);
+}
+
+.hero-btn-glass-accent {
+  background: rgba(255, 255, 255, 0.20);
+  color: var(--ambar-solar);
+  border: 1.5px solid var(--ambar-solar);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+.hero-btn-glass-accent:hover {
+  background: var(--ambar-solar);
+  color: var(--indigo-noturno);
+}
+
+.hero-btn-primary {
+  background: var(--ambar-solar);
+  color: var(--indigo-noturno);
+  font-weight: 600;
+  box-shadow: 0 12px 34px rgba(212, 144, 42, 0.42);
+}
+
+.hero-btn-primary:hover {
+  background: var(--dourado-areia);
+}
+
+.hero-card-simular {
+  background: var(--marfim);
+  color: var(--indigo-noturno);
+}
+
+.hero-card-simular:hover {
+  background: var(--areia-clara);
+}
+
+/* H1 alinhado a esquerda em exatamente 3 linhas */
+.hero-h1-left {
+  margin: 0;
+  text-align: left;
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  word-spacing: 0.04em;
+  color: #fff;
+  text-shadow: 0 2px 28px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.35);
+  font-size: clamp(25px, 6.8vw, 32px);
+}
+
+/* Palavra em destaque nos títulos (sem itálico, sem sublinhado, sem negrito extra) */
+.destaque {
+  color: var(--destaque-cor, var(--ambar-destaque-claro));
+}
+
+[data-surface="dark"] .destaque,
+.surface-escura .destaque,
+.solar-hero-root .destaque {
+  --destaque-cor: var(--laranja-sol);
+}
+
+.hero-h1-line {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+@media (max-width: 389px) {
+  .hero-h1-left {
+    font-size: clamp(20px, 6.3vw, 25px);
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-h1-left {
+    font-size: clamp(32px, 4.3vw, 52px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-h1-left {
+    font-size: clamp(38px, 4.1vw, 62px);
+  }
+}
+
+/* =========================================================
+ * SOLAR HERO FULL-SCREEN VIDEO (GPU-OPTIMIZED) + MARQUEE
+ * ========================================================= */
+.solar-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--hero-scrim) url("/video/hero/poster.webp") 55% 48% / cover no-repeat;
+}
+
+.solar-hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 48%;
+  display: block;
+  filter: saturate(1.06) contrast(1.04);
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+@media (max-width: 767px) {
+  .solar-hero-bg {
+    background-position: 50% 48%;
+    background-image: url("/video/hero/poster-mobile.webp");
+  }
+  .solar-hero-video {
+    object-position: 50% 50%;
+  }
+}
+
+.solar-marquee-wrap {
+  width: 100%;
+  background: var(--bg-claro);
+  padding: 20px 0 24px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--linha-sutil);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.solar-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  width: max-content;
+  animation: solarMarqueeScroll 28s linear infinite;
+}
+
+.solar-marquee-wrap:hover .solar-marquee-track {
+  animation-play-state: paused;
+}
+
+.solar-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--texto-sobre-claro-suave);
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  opacity: 0.86;
+}
+
+@keyframes solarMarqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-33.333%); }
+}

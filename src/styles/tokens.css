@@ -1,0 +1,138 @@
+﻿/* ==========================================================================
+   DESIGN TOKENS OFICIAIS — POUSADA SOLAR DO FORTE (UBATUBA / SP)
+   Paleta oficial extraída da logo da marca + semântica de luxo editorial.
+   ========================================================================== */
+
+:root,
+[data-theme="1"],
+[data-theme="2"],
+[data-theme="3"] {
+  /* === PALETA OFICIAL === */
+  --indigo-noturno: #1B1A4A;
+  --verde-mar-profundo: #183F3E;
+  --verde-mar-elevado: #21504F;
+  --azul-nevoa: #7A7FA6;
+  --ambar-solar: #D4902A;
+  --laranja-sol: #ED9A12;
+  --ambar-destaque-claro: #A86A0C;
+  --dourado-areia: #D7B473;
+  --verde-mar: #5FAAA6;
+  --verde-palmeira: #1F4A32;
+  --marfim: #F7F1E5;
+  --areia-clara: #EADFC8;
+
+  /* === VARIÁVEIS SEMÂNTICAS CENTRALIZADAS === */
+  --bg-escuro: var(--verde-mar-profundo);
+  --bg-claro: var(--marfim);
+  --texto-sobre-escuro: var(--marfim);
+  --texto-sobre-escuro-suave: rgba(247, 241, 229, 0.80);
+  --texto-sobre-claro: var(--indigo-noturno);
+  --texto-sobre-claro-suave: rgba(27, 26, 74, 0.72);
+  --cta: var(--ambar-solar);
+  --cta-hover: var(--dourado-areia);
+  --destaque-cor: var(--ambar-destaque-claro);
+  --linha: rgba(215, 180, 115, 0.45);
+  --linha-sutil: rgba(215, 180, 115, 0.35);
+  --borda-card-escuro: rgba(247, 241, 229, 0.14);
+  --borda-secundario-escuro: rgba(247, 241, 229, 0.40);
+  --borda-secundario-claro: rgba(27, 26, 74, 0.30);
+  --chip-sobre-escuro: rgba(247, 241, 229, 0.14);
+  --chip-borda-escuro: rgba(247, 241, 229, 0.28);
+  --btn-circulo-escuro: rgba(247, 241, 229, 0.14);
+  --btn-circulo-borda-escuro: rgba(247, 241, 229, 0.30);
+
+  /* === CAMADA SEMÂNTICA COMPATÍVEL COM COMPONENTES EXISTENTES === */
+  --ita-color-bg: var(--bg-claro);
+  --ita-color-bg-surface: var(--areia-clara);
+  --ita-color-bg-surface-secondary: var(--areia-clara);
+  --ita-color-bg-surface-recessed: var(--areia-clara);
+  --ita-color-bg-inverse: var(--bg-escuro);
+  --ita-color-bg-inverse-elevated: var(--verde-mar-elevado);
+  --ita-color-bg-overlay: rgba(24, 63, 62, 0.74);
+  --ita-color-bg-glass: rgba(247, 241, 229, 0.92);
+  --ita-color-bg-fill-primary: var(--cta);
+  --ita-color-bg-fill-primary-hover: var(--cta-hover);
+  --ita-color-bg-fill-accent: var(--indigo-noturno);
+  --ita-color-bg-fill-accent-on-inverse: var(--dourado-areia);
+  --ita-color-bg-fill-subtle: var(--areia-clara);
+  --ita-color-text-primary: var(--texto-sobre-claro);
+  --ita-color-text-secondary: var(--texto-sobre-claro-suave);
+  --ita-color-text-tertiary: var(--texto-sobre-claro-suave);
+  --ita-color-text-inverse: var(--texto-sobre-escuro);
+  --ita-color-text-inverse-secondary: var(--texto-sobre-escuro-suave);
+  --ita-color-text-on-primary: var(--indigo-noturno);
+  --ita-color-text-on-accent: var(--marfim);
+  --ita-color-border-primary: var(--dourado-areia);
+  --ita-color-border-secondary: var(--linha-sutil);
+  --ita-color-border-tertiary: var(--linha-sutil);
+  --ita-color-border-inverse: var(--borda-card-escuro);
+  --ita-color-icon-primary: var(--indigo-noturno);
+  --ita-color-icon-secondary: var(--texto-sobre-claro-suave);
+  --ita-color-icon-inverse: var(--dourado-areia);
+  --ita-color-focus: var(--dourado-areia);
+  --ita-color-focus-inverse: var(--dourado-areia);
+  --ita-color-status-success: var(--verde-palmeira);
+  --ita-color-status-warning: var(--ambar-solar);
+  --ita-color-status-error: #85413C;
+
+  /* Hero vidro e acentos */
+  --hero-scrim: #000000;
+  --hero-scrim-soft: rgba(0, 0, 0, 0.45);
+  --hero-glass: rgba(255, 255, 255, 0.14);
+  --hero-glass-border: rgba(255, 255, 255, 0.34);
+  --hero-glow: var(--dourado-areia);
+
+  /* Aliases utilizados nos componentes */
+  --bg-page: var(--bg-claro);
+  --bg-surface: var(--areia-clara);
+  --bg-surface-recessed: var(--areia-clara);
+  --bg-dark: var(--bg-escuro);
+  --bg-dark-elevated: var(--verde-mar-elevado);
+
+  --text-primary: var(--texto-sobre-claro);
+  --text-secondary: var(--texto-sobre-claro-suave);
+  --text-inverse: var(--texto-sobre-escuro);
+  --text-inverse-muted: var(--texto-sobre-escuro-suave);
+
+  --accent: var(--indigo-noturno);
+  --accent-on-dark: var(--dourado-areia);
+
+  --border-light: var(--linha-sutil);
+  --border-dark: var(--borda-card-escuro);
+  --surface-overlay: rgba(27, 26, 74, 0.72);
+  --surface-card-glass: rgba(247, 241, 229, 0.92);
+
+  /* Gradientes de mídia derivados exclusivamente de verde-mar profundo/palmeira */
+  --media-tone-1: radial-gradient(120% 90% at 75% 20%, var(--verde-mar-elevado) 0%, var(--verde-mar-profundo) 68%, #102B2A 100%);
+  --media-tone-2: radial-gradient(120% 90% at 70% 18%, var(--verde-palmeira) 0%, var(--verde-mar-elevado) 58%, var(--verde-mar-profundo) 100%);
+  --media-tone-3: radial-gradient(120% 90% at 70% 20%, var(--verde-mar-elevado) 0%, var(--verde-mar-profundo) 68%, #102B2A 100%);
+  --media-orb: rgba(215, 180, 115, 0.16);
+
+  /* Mapa esquemático */
+  --map-bg: var(--marfim);
+  --map-land: var(--areia-clara);
+  --map-sea: rgba(95, 170, 166, 0.24);
+  --map-river: var(--verde-mar);
+  --map-pin: var(--ambar-solar);
+
+  --focus-ring-light: var(--dourado-areia);
+  --focus-ring-dark: var(--dourado-areia);
+
+  /* === RAIOS, MEDIDAS & MOTION DE PARIDADE === */
+  --radius-pill: 9999px;
+  --radius-section: 30px;
+  --radius-card-lg: 30px;
+  --radius-card-md: 20px;
+  --radius-mosaic: 17px;
+  --radius-mobile: 16px;
+  --radius-map: 12px;
+  --radius-control: 10px;
+
+  --dur-accordion: 220ms;
+  --dur-icon: 300ms;
+  --dur-arrow: 400ms;
+  --dur-modal: 350ms;
+  --dur-zoom: 800ms;
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
