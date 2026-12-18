@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 
-type HeroVideoMode = "poster" | "desktop";
+type HeroVideoMode = "poster" | "mobile" | "desktop";
 
 export function HeroVideoBackground() {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -15,7 +15,7 @@ export function HeroVideoBackground() {
     const mqDesktop = window.matchMedia("(min-width: 768px)");
 
     const update = () => {
-      setMode(!pageLoaded || mqReduced.matches || !mqDesktop.matches ? "poster" : "desktop");
+      setMode(!pageLoaded || mqReduced.matches ? "poster" : mqDesktop.matches ? "desktop" : "mobile");
     };
     const onLoad = () => setPageLoaded(true);
     if (document.readyState === "complete") onLoad();
@@ -53,8 +53,8 @@ export function HeroVideoBackground() {
     return () => observer.disconnect();
   }, [mode]);
 
-  const videoSrc = "/video/hero/desktop.mp4";
-  const posterSrc = "/video/hero/poster.webp";
+  const videoSrc = mode === "mobile" ? "/video/hero/mobile.mp4" : "/video/hero/desktop.mp4";
+  const posterSrc = mode === "mobile" ? "/video/hero/poster-mobile-optimized.webp" : "/video/hero/poster.webp";
 
   return (
     <div className="solar-hero-bg" aria-hidden="true" ref={wrapRef}>
@@ -67,8 +67,9 @@ export function HeroVideoBackground() {
           muted
           loop
           playsInline
-          preload="none"
+          preload="metadata"
           poster={posterSrc}
+          onLoadedData={() => videoRef.current?.play().catch(() => {})}
           aria-hidden="true"
         >
           {/* H.264 High bt709 Look C: decodificação 100% GPU (desktop 1920x1080 / mobile vertical 720x1280) */}

@@ -251,15 +251,15 @@ html[data-revisao="1"] .data-pendente {
   z-index: 2;
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(0,0,0,.50) 0%, rgba(0,0,0,.34) 34%, rgba(0,0,0,.14) 68%, transparent 100%),
-    linear-gradient(180deg, rgba(0,0,0,.38) 0%, rgba(0,0,0,.16) 26%, transparent 58%),
-    linear-gradient(0deg, rgba(0,0,0,.52) 0%, rgba(0,0,0,.30) 28%, rgba(0,0,0,.10) 58%, transparent 100%);
+    linear-gradient(90deg, rgba(0,0,0,.54) 0%, rgba(0,0,0,.38) 34%, rgba(0,0,0,.18) 68%, transparent 100%),
+    linear-gradient(180deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,.20) 26%, transparent 58%),
+    linear-gradient(0deg, rgba(0,0,0,.56) 0%, rgba(0,0,0,.34) 28%, rgba(0,0,0,.12) 58%, transparent 100%);
 }
 @media (max-width: 768px) {
   .solar-hero-root::before {
     background:
-      linear-gradient(180deg, rgba(0,0,0,.40) 0%, transparent 28%),
-      linear-gradient(0deg, rgba(0,0,0,.68) 0%, rgba(0,0,0,.48) 34%, rgba(0,0,0,.22) 68%, transparent 100%);
+      linear-gradient(180deg, rgba(0,0,0,.46) 0%, transparent 28%),
+      linear-gradient(0deg, rgba(0,0,0,.74) 0%, rgba(0,0,0,.54) 34%, rgba(0,0,0,.26) 68%, transparent 100%);
   }
 }
 .solar-hero-root > *:not(.solar-hero-bg) {
@@ -364,7 +364,7 @@ html[data-revisao="1"] .data-pendente {
   .solar-hero-root > .mx-auto { justify-content: flex-start; }
   .hero-title-wrap { margin-top: auto; padding-top: 1.5rem; padding-bottom: .75rem; }
   .hero-h1-left { font-size: clamp(2.3rem, 5.2vw + .5rem, 5.4rem); }
-  .hero-reserva-eyebrow { display: inline-flex; order: 1; margin: .5rem 0 .25rem; }
+  .hero-reserva-eyebrow { display: none; }
   .hero-title-wrap { order: 2; }
   .hero-bottom-wrap { order: 3; }
   .hero-bottom-wrap { margin-bottom: auto; padding-bottom: max(24px, env(safe-area-inset-bottom)); }

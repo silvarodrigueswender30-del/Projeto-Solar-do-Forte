@@ -321,7 +321,7 @@ export function ShowcaseMarquee() {
                   className="pointer-events-none absolute inset-0 z-[2]"
                   style={{
                     background:
-                      "radial-gradient(56% 36% at 50% 46%, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0.14) 56%, transparent 100%), linear-gradient(180deg, rgba(0, 0, 0, 0.44) 0%, rgba(0, 0, 0, 0.10) 24%, rgba(0, 0, 0, 0.08) 54%, rgba(0, 0, 0, 0.74) 100%)",
+                      "linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, transparent 28%, rgba(0, 0, 0, 0.24) 76%, rgba(0, 0, 0, 0.42) 100%)",
                   }}
                 />
               </>
