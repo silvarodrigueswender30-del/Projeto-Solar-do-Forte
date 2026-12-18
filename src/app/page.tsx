@@ -8,53 +8,39 @@ import { ShowcaseMarquee } from "../components/sections/ShowcaseMarquee";
 import { AccommodationsPortfolio } from "../components/sections/AccommodationsPortfolio";
 import { StatsCounters } from "../components/sections/StatsCounters";
 import { ExperiencesPills } from "../components/sections/ExperiencesPills";
-import { SolarTestimonials } from "../components/sections/SolarTestimonials";
 import { DifferentialsGrid } from "../components/sections/DifferentialsGrid";
 import { ExperienceMosaic } from "../components/sections/ExperienceMosaic";
 import { ReputationAndFaq } from "../components/sections/ReputationAndFaq";
 import { CtaJourneyBanner } from "../components/sections/CtaJourneyBanner";
 import { EditorialFooter } from "../components/sections/EditorialFooter";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://itamambuca.com.br";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.solardoforte.com.br";
 
 export default function HomePage() {
   const resortSchema = {
     "@context": "https://schema.org",
-    "@type": "Resort",
+    "@type": "Hotel",
     name: RESORT_FACTS.nome,
     url: SITE_URL,
     telephone: RESORT_FACTS.telefoneE164,
     email: RESORT_FACTS.emailReservas,
-    starRating: {
-      "@type": "Rating",
-      ratingValue: "4",
-    },
     address: {
       "@type": "PostalAddress",
-      streetAddress: "R. Manoel Soares da Silva, 755 - Praia de Itamambuca",
+      streetAddress: "Rua dos Cravos, 139, Acesso Condomínio Samola, Praia da Lagoinha",
       addressLocality: "Ubatuba",
       addressRegion: "SP",
-      postalCode: "11696-406",
+      postalCode: "11682-430",
       addressCountry: "BR",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: RESORT_FACTS.geo.lat,
-      longitude: RESORT_FACTS.geo.lng,
     },
     sameAs: [
       RESORT_FACTS.redesSociais.instagram,
-      RESORT_FACTS.redesSociais.facebook,
-      RESORT_FACTS.redesSociais.youtube,
-      RESORT_FACTS.redesSociais.tiktok,
     ],
     amenityFeature: [
-      { "@type": "LocationFeatureSpecification", name: "Acesso pé na areia", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Duas piscinas em temperatura ambiente", value: true },
-      { "@type": "LocationFeatureSpecification", name: "SPA ArmaZen", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Restaurante Taioba", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Centro Náutico no Rio Itamambuca", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Complexo Esportivo (Beach Tennis e Tênis)", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Piscina ao ar livre com hidromassagem", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Cozinha equipada nos flats", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Ar-condicionado", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Jardim e terraço", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Churrasqueira e salão de jogos", value: true },
     ],
   };
 
@@ -90,7 +76,6 @@ export default function HomePage() {
         <AccommodationsPortfolio />
         <StatsCounters />
         <ExperiencesPills />
-        <SolarTestimonials />
         <DifferentialsGrid />
         <ExperienceMosaic />
         <ReputationAndFaq />
