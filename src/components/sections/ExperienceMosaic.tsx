@@ -97,7 +97,7 @@ export function ExperienceMosaic() {
                           className="h-12 w-auto"
                         />
                         <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-                          Consulte datas disponíveis diretamente com a equipe do resort.
+                          Consulte datas disponíveis diretamente com a equipe do Solar do Forte.
                         </p>
                         <button
                           type="button"

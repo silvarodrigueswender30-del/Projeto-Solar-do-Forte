@@ -89,7 +89,7 @@ export function ExperiencesPills() {
             <RichTitle text="Dias leves entre a piscina e a *praia*." />
           </h2>
           <Link
-            href="/lazer-e-eco"
+            href="/lazer"
             className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[var(--accent-on-dark)] transition hover:text-[var(--text-inverse)]"
           >
             <span>Explorar todas as atividades</span>

@@ -29,7 +29,7 @@ export default function LocalizacaoPage() {
               <dd>{RESORT_FACTS.enderecoCompleto}</dd>
             </div>
             <div>
-          <dt className="font-semibold text-[var(--text-primary)]">Referência de acesso</dt>
+              <dt className="font-semibold text-[var(--text-primary)]">Referência de acesso</dt>
               <dd>{RESORT_FACTS.rodoviaReferencia}</dd>
             </div>
             <div>
@@ -40,7 +40,6 @@ export default function LocalizacaoPage() {
               <dt className="font-semibold text-[var(--text-primary)]">E-mail de reservas</dt>
               <dd>{RESORT_FACTS.emailReservas}</dd>
             </div>
-            <div>
           </dl>
           <a
             href={RESORT_FACTS.redesSociais.googleMaps}

@@ -1,24 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { RESORT_FACTS } from "../config/facts.config";
 import { MotionProvider } from "../components/providers/MotionProvider";
 import { ReviewBanner } from "../components/ui/ReviewBanner";
 import { FloatingWhatsApp } from "../components/ui/FloatingWhatsApp";
 import "./globals.css";
-
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-inter",
-  display: "swap",
-});
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.solardoforte.com.br";
 
@@ -78,7 +63,6 @@ export default function RootLayout({
       lang="pt-BR"
       data-theme="2"
       suppressHydrationWarning
-      className={`${plusJakarta.variable} ${inter.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
