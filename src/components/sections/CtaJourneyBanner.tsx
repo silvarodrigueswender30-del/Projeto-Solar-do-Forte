@@ -8,6 +8,7 @@ import { useDesktopGsap } from "../../lib/useDesktopGsap";
 import { ArrowUpRightIcon, WhatsAppIcon } from "../ui/Icons";
 import { MediaSlot } from "../ui/MediaSlot";
 import { BookingModal } from "../ui/BookingModal";
+import { RichTitle } from "../ui/RichTitle";
 
 export function CtaJourneyBanner() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -70,7 +71,7 @@ export function CtaJourneyBanner() {
             Reserva direta · Apart-hotel
           </p>
           <h2 className="mt-2 font-display text-[32px] leading-[1.1] font-medium tracking-[-0.03em] text-[var(--text-inverse)] sm:text-[52px] lg:text-[64px]">
-            Consulte datas direto com a equipe.
+            <RichTitle text="Consulte datas direto com a *equipe*." />
           </h2>
 
           <div className="mt-7 flex flex-wrap gap-3">
@@ -79,7 +80,7 @@ export function CtaJourneyBanner() {
               onClick={() => setBookingOpen(true)}
               className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--ambar-solar)] px-6 py-3 text-sm font-semibold text-[var(--indigo-noturno)] shadow-[0_8px_24px_rgba(212,144,42,0.30)] transition hover:bg-[var(--dourado-areia)]"
             >
-              <span>Consultar disponibilidade</span>
+              <span>Falar no WhatsApp</span>
               <ArrowUpRightIcon size={17} />
             </button>
 

@@ -1,59 +1,30 @@
 "use client";
 
 import React, { useState } from "react";
-import {
-  BedSuiteIcon,
-  CalendarIcon,
-  CompassIcon,
-  LeafIcon,
-  RingsEventIcon,
-  SparkleSpaIcon,
-  SunHorizonIcon,
-  UtensilsIcon,
-  WavesIcon,
-} from "../ui/Icons";
+import { CalendarIcon, SunHorizonIcon, UtensilsIcon, WavesIcon } from "../ui/Icons";
 import { BookingModal } from "../ui/BookingModal";
+import { RichTitle } from "../ui/RichTitle";
 
 const DIFFERENTIALS = [
   {
-    title: "Pé na areia em Itamambuca",
-    desc: "Passagem direta à Praia de Itamambuca, no Km 36 da Rio-Santos, dentro de 100.000 m² de reserva particular.",
-    Icon: SunHorizonIcon,
-  },
-  {
-    title: "Cozinha em três ambientes",
-    desc: "Restaurante Taioba à la carte até 23h, Deck Maria Mulata na praia e Bar Maria Farinha na piscina.",
+    title: "Cozinha em todos os flats",
+    desc: "Fogão, forno, geladeira, cafeteira e utensílios para viajar sem depender de horários.",
     Icon: UtensilsIcon,
   },
   {
-    title: "SPA ArmaZen",
-    desc: "Bangalôs de bambu e piaçava entre lagos de carpas com massagens, ofurô, banhos e escalda-pés.",
-    Icon: SparkleSpaIcon,
-  },
-  {
-    title: "Duas piscinas e esportes",
-    desc: "Piscinas em temperatura ambiente e complexo esportivo com Beach Tennis, tênis, futebol, vôlei e basquete.",
+    title: "Piscina com hidromassagem",
+    desc: "Área externa cercada de verde para relaxar no retorno da Praia da Lagoinha.",
     Icon: WavesIcon,
   },
   {
-    title: "Centro Náutico no rio",
-    desc: "Saídas de caiaque, stand up paddle e Rivercat no Rio Itamambuca, além de trilhas e observação de aves.",
-    Icon: CompassIcon,
+    title: "Atendimento direto",
+    desc: "Tire dúvidas sobre datas, unidades e disponibilidade direto pelo WhatsApp.",
+    Icon: CalendarIcon,
   },
   {
-    title: "Programação infantil",
-    desc: "Brinquedoteca e equipe de recreação a partir de 6 anos em fins de semana, férias e feriados.",
-    Icon: LeafIcon,
-  },
-  {
-    title: "Casamentos até 300 pessoas",
-    desc: "Cerimônias na faixa de areia com recepção no Espaço Taioba, além das áreas Helicônia, Bromélia e Portinho.",
-    Icon: RingsEventIcon,
-  },
-  {
-    title: "Hotel, Hostel e Camping",
-    desc: "76 apartamentos e bangalôs no Hotel 4 estrelas, além de 38 quartos de Hostel e área de Camping arborizada.",
-    Icon: BedSuiteIcon,
+    title: "Sul de Ubatuba",
+    desc: "Na Rua dos Cravos, 139, dentro do acesso Condomínio Samola na Lagoinha.",
+    Icon: SunHorizonIcon,
   },
 ];
 
@@ -62,7 +33,7 @@ export function DifferentialsGrid() {
 
   return (
     <section
-      aria-label="Diferenciais do Itamambuca Eco Resort"
+      aria-label="Diferenciais do Solar do Forte"
       className="bg-[var(--bg-page)] px-4 py-16 text-[var(--text-primary)] sm:px-6 lg:py-24"
     >
       <div className="mx-auto max-w-[1400px]">
@@ -73,7 +44,7 @@ export function DifferentialsGrid() {
               Estrutura e atendimento
             </p>
             <h2 className="mt-2 font-display text-[34px] leading-[1.12] font-medium tracking-[-0.03em] sm:text-[44px] lg:text-[52px]">
-              O que acompanha sua estadia em Ubatuba
+              <RichTitle text="O que acompanha sua estadia em *Ubatuba*" />
             </h2>
           </div>
 
@@ -83,7 +54,7 @@ export function DifferentialsGrid() {
             className="inline-flex min-h-12 shrink-0 items-center gap-2.5 self-start rounded-full bg-[var(--ambar-solar)] px-6 py-3 text-sm font-semibold text-[var(--indigo-noturno)] shadow-[0_8px_24px_rgba(212,144,42,0.30)] transition hover:bg-[var(--dourado-areia)] sm:self-auto"
           >
             <CalendarIcon size={17} />
-            <span>Reservar estadia</span>
+            <span>Consultar valores</span>
           </button>
         </div>
 

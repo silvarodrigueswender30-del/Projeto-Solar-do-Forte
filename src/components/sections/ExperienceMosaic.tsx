@@ -58,7 +58,7 @@ export function ExperienceMosaic() {
   return (
     <section
       ref={rootRef}
-      aria-label="Galeria de paisagens e espaços do resort"
+      aria-label="Galeria de ambientes do Solar do Forte"
       className="overflow-hidden bg-[var(--bg-surface)] px-4 pt-16 pb-20 text-[var(--text-primary)] sm:px-6 lg:pt-24 lg:pb-28"
     >
       <div className="mx-auto max-w-[1440px]">
@@ -121,7 +121,8 @@ export function ExperienceMosaic() {
                     >
                       <div className="h-full w-full transition-transform duration-[800ms] ease-out group-hover:scale-[1.1]">
                         <MediaSlot
-                          alt={`${card.title} — Itamambuca Eco Resort`}
+                          src={card.src}
+                          alt={card.alt}
                           placeholderLabel={card.label}
                           tone={card.tone}
                         />

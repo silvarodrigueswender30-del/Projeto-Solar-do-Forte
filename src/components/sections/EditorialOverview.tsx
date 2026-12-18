@@ -171,8 +171,7 @@ export function EditorialOverview() {
 
           <div className="mt-7 max-w-[56ch] space-y-4 text-base leading-relaxed text-[var(--text-secondary)]">
             <p className="editorial-copy-fade">
-              Acorde no seu ritmo, aproveite o café da manhã self-service na cobertura
-              ou prepare refeições na cozinha do próprio flat e caminhe poucos minutos
+              Aproveite o café da manhã self-service na cobertura, prepare refeições na cozinha do próprio flat e caminhe poucos minutos
               até o mar calmo da Praia da Lagoinha, em um ambiente arborizado e familiar.
             </p>
             <p className="editorial-copy-fade">
@@ -244,7 +243,7 @@ export function EditorialOverview() {
         <div className="lg:col-span-6 lg:col-start-7 lg:row-start-3 lg:self-end lg:pt-12">
           <div className="flex flex-wrap items-baseline justify-between gap-4 border-t border-[var(--border-light)] pt-5 text-[13px] leading-snug text-[var(--ita-color-text-tertiary)]">
             <p className="max-w-[56ch]">
-              Nota 4,7 no Google · Condomínio Samola, Rua dos Cravos, 139
+            Nota 4,7 no Google · Condomínio Samola, Rua dos Cravos, 139
             </p>
             <span className="tabular-nums font-medium">2026</span>
           </div>

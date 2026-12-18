@@ -12,44 +12,44 @@ import { RichTitle } from "../ui/RichTitle";
 const PILLARS = [
   {
     id: "01",
-    title: "Famílias e lazer ao ar livre",
+    title: "Autonomia com cozinha completa",
     mediaId: "pill-familias",
-    href: "/lazer-e-eco",
+    href: "/acomodacoes",
     details:
-      "Duas piscinas em temperatura ambiente, Complexo Esportivo (Beach Tennis, tênis, futebol, vôlei e basquete), brinquedoteca e recreação infantil a partir de 6 anos em fins de semana, férias e feriados.",
+      "Prepare cafés e refeições no próprio flat com fogão, forno, geladeira, cafeteira e utensílios.",
   },
   {
     id: "02",
-    title: "Casais e SPA ArmaZen",
+    title: "Piscina com hidro e jardim",
     mediaId: "pill-casais",
-    href: "/spa-armazen",
+    href: "/acomodacoes",
     details:
-      "Bangalôs de 45 m², Suítes Master dedicadas a casais (36 m²) e atendimentos no SPA ArmaZen em bangalôs de bambu e piaçava cercados por lagos de carpas.",
+      "Após a praia, aproveite a piscina ao ar livre com hidromassagem cercada por área verde e terraço.",
   },
   {
     id: "03",
-    title: "Casamentos e eventos na praia",
+    title: "Lazer para família e amigos",
     mediaId: "pill-casamentos",
-    href: "/casamentos-e-eventos",
+    href: "/acomodacoes",
     details:
-      "Cerimônias na faixa de areia e recepção no Espaço Taioba para até 300 convidados, com gerador, acústica dedicada e hospedagem nos 76 apartamentos, além dos espaços Helicônia, Bromélia e Portinho.",
+      "Salão com mesa de bilhar e pingue-pongue, sala de TV, churrasqueira e lounge compartilhado.",
   },
   {
     id: "04",
-    title: "Eco Lazer e Centro Náutico",
+    title: "Caminhada curta até a Lagoinha",
     mediaId: "pill-eco",
-    href: "/lazer-e-eco#eco-lazer",
+    href: "/localizacao",
     details:
-      "Saídas e aluguel de caiaque, stand up paddle e Rivercat no Rio Itamambuca, trilhas monitoradas, passeios de bicicleta e observação de aves.",
+      "Localização tranquila na Rua dos Cravos, 139, a poucos minutos a pé da praia.",
   },
 ];
 
 const SECONDARY_MARQUEE = [
-  "PRAIA DE ITAMAMBUCA",
+  "PRAIA DA LAGOINHA",
   "UBATUBA · LITORAL NORTE",
-  "HOTEL 4 ESTRELAS",
-  "100.000 M² DE MATA ATLÂNTICA",
-  "CENTRAL DE RESERVAS",
+  "FLATS COM COZINHA",
+  "PISCINA COM HIDRO",
+  "ATENDIMENTO DIRETO",
 ];
 
 export function ExperiencesPills() {
@@ -77,7 +77,7 @@ export function ExperiencesPills() {
     <section
       ref={containerRef}
       data-surface="dark"
-      aria-label="Formas de viver o Itamambuca Eco Resort"
+      aria-label="Ritmos da estadia no Solar do Forte"
       className="relative overflow-hidden rounded-t-[24px] bg-[var(--bg-dark)] pt-16 pb-12 text-[var(--text-inverse)] lg:rounded-t-[30px] lg:pt-24"
     >
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-start">

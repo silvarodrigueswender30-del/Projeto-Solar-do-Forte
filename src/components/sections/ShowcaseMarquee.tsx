@@ -6,11 +6,10 @@ import { LeafIcon, WavesIcon } from "../ui/Icons";
 import { MediaSlot } from "../ui/MediaSlot";
 
 const MARQUEE_PHRASES = [
-  "100.000 m² de Mata Atlântica",
-  "Praia de Itamambuca · Ubatuba",
-  "Encontro do Rio com o Mar",
-  "SPA ArmaZen",
-  "Restaurante Taioba",
+  "Praia da Lagoinha",
+  "Flats com cozinha equipada",
+  "Piscina com hidromassagem",
+  "Ubatuba · Sul do litoral",
 ];
 
 export function ShowcaseMarquee() {
@@ -264,7 +263,7 @@ export function ShowcaseMarquee() {
   return (
     <section
       id="showcase"
-      aria-label="Imersão na Praia de Itamambuca"
+      aria-label="Solar do Forte na Praia da Lagoinha"
       className="relative bg-[var(--bg-surface)]"
     >
       <div

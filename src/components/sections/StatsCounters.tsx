@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import { RESORT_FACTS } from "../../config/facts.config";
 import { MEDIA_SLOTS } from "../../config/media.config";
 import { buildWhatsAppUrl, trackConversionEvent } from "../../config/booking.config";
@@ -9,99 +9,35 @@ import { MediaSlot } from "../ui/MediaSlot";
 
 const STATS = [
   {
+    id: "rating",
+    value: RESORT_FACTS.googleNota,
+    label: `Nota média no Google Maps, com ${RESORT_FACTS.googleAvaliacoesFormatado} avaliações.`,
+  },
+  {
     id: "area",
-    target: 100000,
-    suffix: " m²",
-    fallback: "100.000 m²",
-    label: "De reserva particular de Mata Atlântica no encontro do Rio Itamambuca com o mar.",
+    value: "20 m²",
+    label: "Flats com cozinha equipada, ar-condicionado e sacada.",
   },
   {
-    id: "reviews",
-    target: 3038,
-    suffix: "",
-    fallback: "3.038",
-    label: `Avaliações verificadas no perfil público do Google Maps com nota ${RESORT_FACTS.googleNota}/5 (verificado em ${RESORT_FACTS.googleDataVerificacao}).`,
-  },
-  {
-    id: "apartments",
-    target: 76,
-    suffix: "",
-    fallback: "76",
-    label: `Apartamentos e bangalôs no Hotel 4 estrelas, além de ${RESORT_FACTS.totalQuartosHostel} quartos de Hostel e Camping.`,
+    id: "capacity",
+    value: "2 a 4 pessoas",
+    label: "Capacidade por flat, com cama de casal e cama de solteiro.",
   },
 ];
 
 export function StatsCounters() {
-  const sectionRef = useRef<HTMLElement>(null);
   const media = MEDIA_SLOTS["stats-arch"];
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    let rafId = 0;
-    let started = false;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        if (started || !entries.some((e) => e.isIntersecting)) return;
-        started = true;
-        obs.disconnect();
-
-        const nodes = [...el.querySelectorAll<HTMLElement>(".counter-num")];
-        const duration = 2100;
-        const startTime = performance.now();
-
-        const tick = (now: number) => {
-          const p = Math.min(1, (now - startTime) / duration);
-          const eased = 1 - Math.pow(1 - p, 3);
-          for (const node of nodes) {
-            const target = Number(node.dataset.target || "0");
-            const suffix = node.dataset.suffix || "";
-            const val = Math.round(target * (0.15 + 0.85 * eased));
-            node.textContent = `${val.toLocaleString("pt-BR")}${suffix}`;
-          }
-          if (p < 1) rafId = requestAnimationFrame(tick);
-        };
-        rafId = requestAnimationFrame(tick);
-      },
-      { threshold: 0.2 }
-    );
-    obs.observe(el);
-
-    return () => {
-      obs.disconnect();
-      if (rafId) cancelAnimationFrame(rafId);
-    };
-  }, []);
 
   return (
     <section
-      ref={sectionRef}
-      aria-label="Números reais do Itamambuca Eco Resort"
+      aria-label="Dados do Solar do Forte"
       className="bg-[var(--bg-claro)] px-4 py-16 text-[var(--indigo-noturno)] sm:px-6 lg:py-24"
     >
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-6">
-          <div className="flex items-center gap-4">
-            <div className="flex -space-x-3" aria-hidden="true">
-              {["H", "S", "G", "E"].map((ch, idx) => (
-                <span
-                  key={ch}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[var(--marfim)] bg-[var(--verde-mar-profundo)] text-xs font-semibold text-[var(--dourado-areia)]"
-                  style={{ zIndex: 4 - idx }}
-                >
-                  {ch}
-                </span>
-              ))}
-            </div>
-            <p className="text-sm leading-tight text-[var(--texto-sobre-claro-suave)]">
-              <strong className="block font-medium text-[var(--indigo-noturno)]">
-                Hospitalidade, SPA, Gastronomia & Eventos
-              </strong>
-              <span>{RESORT_FACTS.instagramSeguidores} seguidores no Instagram</span>
-            </p>
-          </div>
+          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--texto-sobre-claro-suave)]">
+            Solar do Forte Flats · Ubatuba
+          </p>
 
           <div className="mt-10 divide-y divide-[var(--linha-sutil)] border-t border-b border-[var(--linha-sutil)]">
             {STATS.map((st) => (
@@ -112,10 +48,8 @@ export function StatsCounters() {
                 <div className="sm:col-span-5">
                   <span
                     className="counter-num font-display text-[40px] leading-none font-medium tracking-[-0.03em] text-[var(--indigo-noturno)] tabular-nums sm:text-[48px]"
-                    data-target={st.target}
-                    data-suffix={st.suffix}
                   >
-                    {st.fallback}
+                    {st.value}
                   </span>
                 </div>
                 <p className="text-sm leading-relaxed text-[var(--texto-sobre-claro-suave)] sm:col-span-7">

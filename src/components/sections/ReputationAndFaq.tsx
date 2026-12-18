@@ -10,15 +10,11 @@ const CREDENTIALS = [
   },
   {
     title: RESORT_FACTS.categoriaGoogle,
-    sub: "Praia de Itamambuca · Ubatuba",
+    sub: "Praia da Lagoinha · Ubatuba",
   },
   {
-    title: RESORT_FACTS.instagramSeguidores,
-    sub: `Seguidores em ${RESORT_FACTS.instagramHandle}`,
-  },
-  {
-    title: "Central de Reservas",
-    sub: "Motor oficial Omnibees e WhatsApp",
+    title: "Contato direto",
+    sub: "WhatsApp da hospedagem",
   },
 ];
 
@@ -58,8 +54,7 @@ export function ReputationAndFaq() {
                 Perguntas frequentes
               </h2>
               <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
-                Respostas objetivas sobre acesso à praia, categorias de hospedagem, lazer incluso,
-                gastronomia e eventos.
+                Informações objetivas sobre os flats, área de lazer, localização na Lagoinha e contato direto.
               </p>
             </div>
           </div>

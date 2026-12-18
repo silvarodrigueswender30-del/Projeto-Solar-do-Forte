@@ -3,15 +3,13 @@
 import React from "react";
 import Link from "next/link";
 import { RESORT_FACTS } from "../../config/facts.config";
-import { buildOmnibeesUrl, buildWhatsAppUrl, trackConversionEvent } from "../../config/booking.config";
+import { buildWhatsAppUrl, trackConversionEvent } from "../../config/booking.config";
 import { ArrowUpRightIcon, MapPinIcon, WhatsAppIcon } from "../ui/Icons";
 
 const FOOTER_NAV = [
   { href: "/acomodacoes", label: "Acomodações" },
-  { href: "/gastronomia", label: "Gastronomia" },
-  { href: "/spa-armazen", label: "SPA ArmaZen" },
-  { href: "/lazer-e-eco", label: "Lazer e Eco" },
-  { href: "/casamentos-e-eventos", label: "Casamentos e Eventos" },
+  { href: "/acomodacoes", label: "Cozinha equipada" },
+  { href: "/acomodacoes", label: "Piscina e lazer" },
   { href: "/galeria", label: "Galeria" },
   { href: "/localizacao", label: "Localização" },
   { href: "/faq", label: "Perguntas Frequentes" },
@@ -34,16 +32,10 @@ export function EditorialFooter() {
               className="h-14 w-auto"
             />
             <p className="mt-5 max-w-xs text-base leading-relaxed text-[var(--text-inverse-muted)]">
-              Solar do Forte: apart-hotel com flats de 20 m², cozinha equipada,
-              café da manhã na cobertura e piscina com hidro na Praia da Lagoinha, Ubatuba - SP.
+              Hospedagem familiar na Praia da Lagoinha, Ubatuba.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
-              {[
-                { label: "Instagram", href: RESORT_FACTS.redesSociais.instagram },
-                { label: "Facebook", href: RESORT_FACTS.redesSociais.facebook },
-                { label: "YouTube", href: RESORT_FACTS.redesSociais.youtube },
-                { label: "TikTok", href: RESORT_FACTS.redesSociais.tiktok },
-              ].map((s) => (
+              {[{ label: "Instagram", href: RESORT_FACTS.redesSociais.instagram }].map((s) => (
                 <a
                   key={s.label}
                   href={s.href}
@@ -59,7 +51,7 @@ export function EditorialFooter() {
 
           <div className="lg:col-span-4">
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--accent-on-dark)]">
-              Explorar o resort
+              Explorar o Solar do Forte
             </p>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1">
               {FOOTER_NAV.map((item) => (
@@ -89,13 +81,13 @@ export function EditorialFooter() {
 
             <div className="mt-5 flex flex-wrap gap-3">
               <a
-                href={buildOmnibeesUrl({ sourceSection: "footer" })}
+                href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackConversionEvent("omnibees_booking_click", "footer")}
+                onClick={() => trackConversionEvent("whatsapp_click", "footer_cta")}
                 className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--ambar-solar)] px-5 py-2.5 text-sm font-semibold text-[var(--indigo-noturno)] shadow-[0_8px_24px_rgba(212,144,42,0.30)] transition hover:bg-[var(--dourado-areia)]"
               >
-                <span>Reservar estadia</span>
+                <span>Consultar valores</span>
                 <ArrowUpRightIcon size={16} />
               </a>
 

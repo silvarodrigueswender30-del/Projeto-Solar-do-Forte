@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ACCOMMODATIONS_DATA, RESORT_FACTS, SECONDARY_LODGING } from "../../config/facts.config";
+import { ACCOMMODATIONS_DATA, RESORT_FACTS } from "../../config/facts.config";
 import { MEDIA_SLOTS } from "../../config/media.config";
 import { ArrowUpRightIcon, MapPinIcon } from "../ui/Icons";
 import { MediaSlot } from "../ui/MediaSlot";
@@ -255,8 +255,8 @@ export function AccommodationsPortfolio() {
             >
               {[
                 { id: "todas" as const, label: "Todos os espaços" },
-                { id: "hotel" as const, label: "Hotel e Bangalôs" },
-                { id: "experiencias" as const, label: "SPA e Gastronomia" },
+                { id: "hotel" as const, label: "Flats e cozinha" },
+                { id: "experiencias" as const, label: "Piscina e lazer" },
               ].map((tab) => {
                 const active = filter === tab.id;
                 return (
@@ -346,7 +346,7 @@ export function AccommodationsPortfolio() {
                       {item.resumo}
                     </p>
                     <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--marfim)] underline decoration-[var(--dourado-areia)] underline-offset-4">
-                      <span>Ver fotos e agendar</span>
+                      <span>Ver fotos e consultar</span>
                       <ArrowUpRightIcon size={15} className="text-[var(--dourado-areia)]" />
                     </span>
                   </div>
@@ -354,12 +354,12 @@ export function AccommodationsPortfolio() {
               );
             })}
 
-            {/* Card 6: Mapa Estilizado de Itamambuca */}
+            {/* Card 5: mapa ilustrativo e endereço oficial */}
             <article className="portfolio-card-item group relative flex h-[370px] flex-col justify-between overflow-hidden rounded-[16px] bg-[var(--bg-surface)] p-6 text-[var(--text-primary)] sm:h-[520px] lg:h-[711px] lg:rounded-[30px] lg:p-8">
               <div className="relative z-10 flex items-center justify-between gap-4">
                 <span className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--bg-page)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] shadow-sm">
                   <MapPinIcon size={17} className="text-[var(--accent)]" />
-                  <span>Ver no mapa · Praia de Itamambuca</span>
+                  <span>Lagoinha · Ubatuba</span>
                 </span>
                 <a
                   href={RESORT_FACTS.redesSociais.googleMaps}
@@ -372,13 +372,13 @@ export function AccommodationsPortfolio() {
                 </a>
               </div>
 
-              {/* Mapa vetorial tematico por CSS vars */}
+            {/* Ilustração vetorial da região; a rota oficial abre no Google Maps */}
               <div className="relative my-4 flex-1 overflow-hidden rounded-[20px] border border-[var(--border-light)] bg-[var(--bg-page)]">
                 <svg
                   viewBox="0 0 600 420"
                   className="h-full w-full"
                   role="img"
-                  aria-label="Mapa esquemático do encontro do Rio Itamambuca com a Praia de Itamambuca e o resort"
+                  aria-label="Ilustração de localização do Solar do Forte na região da Lagoinha"
                 >
                   <rect width="600" height="420" style={{ fill: "var(--map-bg)" }} />
                   <path
@@ -405,9 +405,8 @@ export function AccommodationsPortfolio() {
                     strokeDasharray="6 6"
                   />
                   {[
-                    { x: 245, y: 185, label: "Hotel e Piscinas" },
-                    { x: 185, y: 225, label: "Centro Náutico (Rio)" },
-                    { x: 350, y: 270, label: "Deck Maria Mulata" },
+                    { x: 245, y: 185, label: "Solar do Forte" },
+                    { x: 350, y: 270, label: "Praia da Lagoinha" },
                   ].map((pin) => (
                     <g key={pin.label} transform={`translate(${pin.x}, ${pin.y})`}>
                       <circle
@@ -456,30 +455,6 @@ export function AccommodationsPortfolio() {
             </article>
           </div>
 
-          {/* Nota secundaria discreta: Hostel & Camping */}
-          <div className="mt-10 rounded-[20px] border border-[var(--border-dark)] bg-[var(--bg-dark-elevated)] p-6">
-            <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-              <div className="max-w-3xl">
-                <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--accent-on-dark)]">
-                  Outras modalidades no complexo
-                </p>
-                <p className="mt-1.5 text-base leading-relaxed text-[var(--text-inverse-muted)]">
-                  <strong className="text-[var(--text-inverse)]">{SECONDARY_LODGING[0].titulo}:</strong>{" "}
-                  {SECONDARY_LODGING[0].subtitulo} — {SECONDARY_LODGING[0].descricao}{" "}
-                  <strong className="text-[var(--text-inverse)]">{SECONDARY_LODGING[1].titulo}:</strong>{" "}
-                  {SECONDARY_LODGING[1].descricao}
-                </p>
-              </div>
-              <Link
-                href="/acomodacoes#outras-opcoes"
-                className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-[var(--border-dark)] px-5 py-2.5 text-sm font-medium text-[var(--text-inverse)] transition hover:bg-[var(--bg-page)] hover:text-[var(--text-primary)]"
-              >
-                <span>Ver Hostel e Camping</span>
-                <ArrowUpRightIcon size={16} />
-              </Link>
-            </div>
-          </div>
-
           {/* Rodape da secao com botao secundario neutro e redes sociais */}
           <div className="mt-12 flex flex-col items-center justify-between gap-6 sm:flex-row">
             <Link
@@ -492,24 +467,20 @@ export function AccommodationsPortfolio() {
 
             <div className="flex items-center gap-4">
               <p className="text-right text-sm leading-snug text-[var(--text-inverse-muted)]">
-                Praia de Itamambuca
+                Praia da Lagoinha
                 <br />
                 <strong className="text-[var(--text-inverse)]">
                   {RESORT_FACTS.instagramHandle}
                 </strong>
               </p>
               <div className="flex items-center gap-2">
-                {[
-                  { label: "Instagram", href: RESORT_FACTS.redesSociais.instagram, short: "IG" },
-                  { label: "YouTube", href: RESORT_FACTS.redesSociais.youtube, short: "YT" },
-                  { label: "TikTok", href: RESORT_FACTS.redesSociais.tiktok, short: "TT" },
-                ].map((soc) => (
+                {[{ label: "Instagram", href: RESORT_FACTS.redesSociais.instagram, short: "IG" }].map((soc) => (
                   <a
                     key={soc.label}
                     href={soc.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${soc.label} oficial do Itamambuca Eco Resort`}
+                    aria-label={`${soc.label} oficial do Solar do Forte`}
                     className="flex h-11 w-11 items-center justify-center rounded-[10px] border border-[var(--btn-circulo-borda-escuro)] bg-[var(--btn-circulo-escuro)] text-sm font-semibold text-[var(--marfim)] transition hover:border-[var(--dourado-areia)]"
                   >
                     <span aria-hidden="true">{soc.short}</span>
