@@ -13,7 +13,7 @@ export function Preloader() {
     >
       <div className="flex items-center gap-3 rounded-full border border-[var(--border-dark)] bg-[var(--bg-dark)] px-5 py-2.5 shadow-lg">
         <img
-          src="/brand/logo-itamambuca-mono-light.svg"
+          src="/media/logo/solar-do-forte-logo-branca.svg"
           alt=""
           width={118}
           height={36}

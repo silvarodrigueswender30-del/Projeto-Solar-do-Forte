@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import { PENDING_CONFIRMATIONS } from "../../config/facts.config";
-import { BOOKING_CONFIG } from "../../config/booking.config";
 
 export function ReviewBanner() {
   const [isReview, setIsReview] = useState(false);
@@ -29,11 +28,6 @@ export function ReviewBanner() {
           {PENDING_CONFIRMATIONS.map((item) => (
             <li key={item}>{item}</li>
           ))}
-          {!BOOKING_CONFIG.hotelId && (
-            <li>
-              Variável NEXT_PUBLIC_OMNIBEES_HOTEL_ID ainda não definida (usando busca geral Omnibees).
-            </li>
-          )}
         </ul>
       </div>
     </aside>

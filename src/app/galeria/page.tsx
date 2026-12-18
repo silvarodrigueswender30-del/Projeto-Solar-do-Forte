@@ -4,9 +4,8 @@ import { SubpageShell } from "../../components/layout/SubpageShell";
 import { MediaSlot } from "../../components/ui/MediaSlot";
 
 export const metadata: Metadata = {
-  title: "Galeria de Fotos e Espaços",
-  description:
-    "Galeria de espaços e paisagens do Itamambuca Eco Resort: Praia de Itamambuca, Rio Itamambuca, suítes, bangalôs, SPA ArmaZen, Restaurante Taioba e piscinas.",
+  title: "Galeria do Solar do Forte",
+  description: "Fotos dos flats, da piscina e dos ambientes do Solar do Forte na Praia da Lagoinha, Ubatuba.",
   alternates: { canonical: "/galeria" },
 };
 
@@ -14,9 +13,9 @@ export default function GaleriaPage() {
   const photos = MOSAIC_CARDS.filter((c) => c.size !== "cta");
   return (
     <SubpageShell
-      eyebrow="Acervo do Resort"
-      title="Galeria de paisagens e ambientes"
-      lead="Mapeamento completo dos espaços do Itamambuca Eco Resort conectado ao catálogo central de mídia do projeto."
+      eyebrow="Solar do Forte · Ubatuba"
+      title="Ambientes entre o jardim e a piscina"
+      lead="Conheça os flats, a área de lazer e a localização do Solar do Forte na Praia da Lagoinha."
       currentPath="/galeria"
       breadcrumbName="Galeria"
     >
@@ -27,7 +26,8 @@ export default function GaleriaPage() {
             className="relative h-80 overflow-hidden rounded-[20px] bg-[var(--bg-dark)]"
           >
             <MediaSlot
-              alt={`${item.title} — Itamambuca Eco Resort`}
+              src={item.src}
+              alt={item.alt}
               placeholderLabel={item.label}
               tone={item.tone}
             />

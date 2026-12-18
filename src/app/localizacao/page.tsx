@@ -4,7 +4,7 @@ import { SubpageShell } from "../../components/layout/SubpageShell";
 import { ArrowUpRightIcon, MapPinIcon } from "../../components/ui/Icons";
 
 export const metadata: Metadata = {
-  title: "Localização — Praia de Itamambuca, Ubatuba - SP",
+  title: "Localização na Praia da Lagoinha, Ubatuba",
   description: `Endereço oficial do ${RESORT_FACTS.nome}: ${RESORT_FACTS.enderecoCompleto} (${RESORT_FACTS.rodoviaReferencia}). Telefone ${RESORT_FACTS.telefoneExibicao}.`,
   alternates: { canonical: "/localizacao" },
 };
@@ -13,8 +13,8 @@ export default function LocalizacaoPage() {
   return (
     <SubpageShell
       eyebrow="Litoral Norte de São Paulo"
-      title="Como chegar à Praia de Itamambuca"
-      lead={`No ${RESORT_FACTS.rodoviaReferencia}, entre os ${RESORT_FACTS.areaReservaFormatada} de Mata Atlântica, o Rio Itamambuca e o mar.`}
+      title="Como chegar à Praia da Lagoinha"
+      lead={`O Solar do Forte fica no ${RESORT_FACTS.rodoviaReferencia}, em Ubatuba.`}
       currentPath="/localizacao"
       breadcrumbName="Localização"
     >
@@ -29,7 +29,7 @@ export default function LocalizacaoPage() {
               <dd>{RESORT_FACTS.enderecoCompleto}</dd>
             </div>
             <div>
-              <dt className="font-semibold text-[var(--text-primary)]">Acesso rodoviário</dt>
+          <dt className="font-semibold text-[var(--text-primary)]">Referência de acesso</dt>
               <dd>{RESORT_FACTS.rodoviaReferencia}</dd>
             </div>
             <div>
@@ -41,11 +41,6 @@ export default function LocalizacaoPage() {
               <dd>{RESORT_FACTS.emailReservas}</dd>
             </div>
             <div>
-              <dt className="font-semibold text-[var(--text-primary)]">Coordenadas</dt>
-              <dd>
-                {RESORT_FACTS.geo.lat}, {RESORT_FACTS.geo.lng}
-              </dd>
-            </div>
           </dl>
           <a
             href={RESORT_FACTS.redesSociais.googleMaps}
@@ -65,10 +60,9 @@ export default function LocalizacaoPage() {
         >
           <div className="max-w-md space-y-3">
             <MapPinIcon size={36} className="mx-auto text-[var(--accent-on-dark)]" />
-            <h3 className="font-display text-2xl font-medium">Praia de Itamambuca · Ubatuba</h3>
+            <h3 className="font-display text-2xl font-medium">Praia da Lagoinha · Ubatuba</h3>
             <p className="text-base leading-relaxed text-[var(--text-inverse-muted)]">
-              O resort faz divisa natural com o Rio Itamambuca e tem passagem direta à faixa de
-              areia, com o Deck Maria Mulata de frente para o mar.
+              Consulte a rota até a Rua dos Cravos, 139 pelo acesso do Condomínio Samola.
             </p>
           </div>
         </div>

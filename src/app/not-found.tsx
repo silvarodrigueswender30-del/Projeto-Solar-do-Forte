@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { EditorialFooter } from "../components/sections/EditorialFooter";
-import { buildOmnibeesUrl } from "../config/booking.config";
+import { buildWhatsAppUrl } from "../config/booking.config";
 
 export default function NotFound() {
   return (
@@ -13,8 +13,7 @@ export default function NotFound() {
           Este caminho não existe na nossa reserva
         </h1>
         <p className="mt-4 text-base text-[var(--text-secondary)]">
-          Retorne à página inicial do Itamambuca Eco Resort ou consulte datas diretamente pela
-          Central de Reservas.
+          Volte para a página inicial ou consulte datas e valores com a equipe pelo WhatsApp.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
@@ -24,12 +23,12 @@ export default function NotFound() {
             Voltar ao início
           </Link>
           <a
-            href={buildOmnibeesUrl({ sourceSection: "404" })}
+            href={buildWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-12 items-center rounded-full border border-[var(--border-light)] bg-[var(--bg-page)] px-6 py-3 text-sm font-medium text-[var(--text-primary)] transition hover:opacity-85"
           >
-            Consultar disponibilidade
+            Consultar valores
           </a>
         </div>
       </main>

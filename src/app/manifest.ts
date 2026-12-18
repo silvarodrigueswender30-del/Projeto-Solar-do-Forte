@@ -2,10 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Itamambuca Eco Resort",
-    short_name: "Itamambuca",
-    description:
-      "Hotel 4 estrelas pé na areia na Praia de Itamambuca, Ubatuba - SP, em 100.000 m² de Mata Atlântica.",
+    name: "Solar do Forte",
+    short_name: "Solar do Forte",
+    description: "Flats com cozinha equipada e piscina na Praia da Lagoinha, Ubatuba.",
     start_url: "/",
     display: "standalone",
     background_color: "#F7F1E5",

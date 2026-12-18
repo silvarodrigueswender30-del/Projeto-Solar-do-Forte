@@ -5,7 +5,7 @@ import { SubpageShell } from "../../components/layout/SubpageShell";
 export const metadata: Metadata = {
   title: "Perguntas Frequentes e Condições",
   description:
-    "Respostas objetivas sobre localização pé na areia, categorias de hospedagem, lazer incluso, Restaurante Taioba, SPA ArmaZen e casamentos no Itamambuca Eco Resort.",
+    "Respostas sobre os flats, a área de lazer, a localização na Lagoinha e o contato direto com o Solar do Forte.",
   alternates: { canonical: "/faq" },
 };
 
@@ -22,9 +22,9 @@ export default function FaqPage() {
 
   return (
     <SubpageShell
-      eyebrow="Informações Gerais"
+      eyebrow="Solar do Forte · Ubatuba"
       title="Perguntas frequentes"
-      lead="Esclarecimentos diretos sobre hospedagem, estrutura, gastronomia, eventos e canais de reserva do Itamambuca Eco Resort."
+      lead="Informações sobre os flats, a área de lazer, a localização na Lagoinha e o contato direto."
       currentPath="/faq"
       breadcrumbName="FAQ"
     >

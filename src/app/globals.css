@@ -106,7 +106,7 @@ body {
 }
 
 /* Marquee GPU continuo */
-@keyframes itamambuca-marquee {
+@keyframes solar-marquee {
   0% {
     transform: translate3d(0, 0, 0);
   }
@@ -119,7 +119,7 @@ body {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: itamambuca-marquee var(--marquee-duration, 26s) linear infinite;
+  animation: solar-marquee var(--marquee-duration, 26s) linear infinite;
 }
 
 .marquee-track:hover {

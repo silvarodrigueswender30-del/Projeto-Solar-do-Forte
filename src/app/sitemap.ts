@@ -1,18 +1,12 @@
 import type { MetadataRoute } from "next";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://itamambuca.com.br";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.solardoforte.com.br";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "",
     "/acomodacoes",
-    "/acomodacoes/suite-luxo",
-    "/acomodacoes/bangalo",
-    "/acomodacoes/suite-master",
-    "/gastronomia",
-    "/spa-armazen",
-    "/lazer-e-eco",
-    "/casamentos-e-eventos",
+    "/lazer",
     "/galeria",
     "/localizacao",
     "/faq",

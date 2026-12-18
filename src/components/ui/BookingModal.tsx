@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { buildOmnibeesUrl, buildWhatsAppUrl, trackConversionEvent } from "../../config/booking.config";
-import { RESORT_FACTS } from "../../config/facts.config";
-import { ArrowUpRightIcon, CloseIcon, WhatsAppIcon } from "./Icons";
+import { buildWhatsAppUrl, trackConversionEvent } from "../../config/booking.config";
+import { CloseIcon, WhatsAppIcon } from "./Icons";
 
 interface BookingModalProps {
   open: boolean;
@@ -28,16 +27,8 @@ export function BookingModal({ open, onClose, sourceSection = "modal" }: Booking
 
   if (!open) return null;
 
-  const targetUrl = buildOmnibeesUrl({
-    checkIn: checkIn || undefined,
-    checkOut: checkOut || undefined,
-    adults,
-    children,
-    sourceSection,
-  });
-
   const waUrl = buildWhatsAppUrl(
-    `Olá. Gostaria de consultar disponibilidade no Itamambuca Eco Resort${
+    `Olá. Gostaria de consultar disponibilidade no Solar do Forte${
       checkIn && checkOut ? ` de ${checkIn} a ${checkOut}` : ""
     } para ${adults} adulto(s)${children > 0 ? ` e ${children} criança(s)` : ""}.`
   );
@@ -57,7 +48,7 @@ export function BookingModal({ open, onClose, sourceSection = "modal" }: Booking
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
-              Central de Reservas · Omnibees
+              Consulta de estadia
             </p>
             <h2 id="booking-modal-title" className="mt-1 font-display text-2xl font-medium tracking-tight">
               Consultar disponibilidade
@@ -74,8 +65,7 @@ export function BookingModal({ open, onClose, sourceSection = "modal" }: Booking
         </div>
 
         <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
-          {RESORT_FACTS.totalApartamentosHotel} apartamentos e bangalôs pé na areia na Praia de
-          Itamambuca, em {RESORT_FACTS.areaReservaFormatada} de Mata Atlântica.
+          Consulte datas e valores para os flats de 20 m² na Praia da Lagoinha, em Ubatuba.
         </p>
 
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -129,24 +119,6 @@ export function BookingModal({ open, onClose, sourceSection = "modal" }: Booking
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <a
-            href={targetUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() =>
-              trackConversionEvent("omnibees_booking_click", sourceSection, {
-                checkIn,
-                checkOut,
-                adults,
-                children,
-              })
-            }
-            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[var(--ambar-solar)] px-6 py-3 text-sm font-semibold text-[var(--indigo-noturno)] shadow-[0_8px_24px_rgba(212,144,42,0.30)] transition hover:bg-[var(--dourado-areia)]"
-          >
-            <span>Reservar estadia</span>
-            <ArrowUpRightIcon size={18} />
-          </a>
-
-          <a
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -154,7 +126,7 @@ export function BookingModal({ open, onClose, sourceSection = "modal" }: Booking
             className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[var(--border-light)] bg-[var(--bg-surface)] px-5 py-3 text-sm font-medium text-[var(--text-primary)] transition hover:opacity-85"
           >
             <WhatsAppIcon size={18} className="text-[var(--accent)]" />
-            <span>Falar com a reserva</span>
+            <span>Consultar valores no WhatsApp</span>
           </a>
         </div>
       </div>

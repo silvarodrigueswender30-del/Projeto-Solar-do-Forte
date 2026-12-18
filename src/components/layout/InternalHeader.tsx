@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { buildOmnibeesUrl, trackConversionEvent } from "../../config/booking.config";
+import { buildWhatsAppUrl, trackConversionEvent } from "../../config/booking.config";
 import { RESORT_FACTS } from "../../config/facts.config";
 import {
   ArrowUpRightIcon,
@@ -13,32 +13,26 @@ import {
 
 interface InternalHeaderProps {
   currentPath: string;
-  ctaVariant?: "reservar" | "orcamento";
 }
 
 const HEADER_LINKS = [
-  { href: "/acomodacoes", label: "Acomodações" },
-  { href: "/gastronomia", label: "Gastronomia" },
-  { href: "/spa-armazen", label: "SPA ArmaZen" },
-  { href: "/lazer-e-eco", label: "Lazer e Eco" },
-  { href: "/casamentos-e-eventos", label: "Casamentos" },
+  { href: "/acomodacoes", label: "Flats e lazer" },
+  { href: "/lazer", label: "Piscina e jardim" },
+  { href: "/galeria", label: "Galeria" },
   { href: "/localizacao", label: "Localização" },
+  { href: "/faq", label: "Perguntas frequentes" },
 ];
 
 const DRAWER_NAV_LINKS = [
-  { href: "/acomodacoes", label: "Acomodações (Hotel, Hostel e Camping)" },
-  { href: "/gastronomia", label: "Gastronomia (Taioba e Bares)" },
-  { href: "/spa-armazen", label: "SPA ArmaZen" },
-  { href: "/lazer-e-eco", label: "Lazer, Piscinas e Centro Náutico" },
-  { href: "/casamentos-e-eventos", label: "Casamentos e Eventos" },
+  { href: "/acomodacoes", label: "Flats e estrutura" },
+  { href: "/lazer", label: "Piscina e jardim" },
   { href: "/galeria", label: "Galeria" },
-  { href: "/localizacao", label: "Localização em Itamambuca" },
-  { href: "/faq", label: "Perguntas Frequentes" },
+  { href: "/localizacao", label: "Localização na Lagoinha" },
+  { href: "/faq", label: "Perguntas frequentes" },
 ];
 
 export function InternalHeader({
   currentPath,
-  ctaVariant = "reservar",
 }: InternalHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -140,7 +134,7 @@ export function InternalHeader({
         className="border-b border-[var(--border-light)] bg-[var(--bg-page)]"
       >
         <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-4 py-4 sm:gap-4 sm:px-6">
-          <Link href="/" aria-label="Itamambuca Eco Resort — Página inicial">
+          <Link href="/" aria-label="Solar do Forte — Página inicial">
             <img
               src="/media/logo/solar-do-forte-logo-escura.svg"
               alt="Solar do Forte"
@@ -185,34 +179,16 @@ export function InternalHeader({
               <MapPinIcon size={18} />
             </Link>
 
-            {ctaVariant === "orcamento" ? (
-              <a
-                href="#orcamento"
-                onClick={() =>
-                  trackConversionEvent("orcamento_click", "wedding_header")
-                }
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--ita-color-bg-fill-primary)] px-5 py-2.5 text-sm font-medium text-[var(--ita-color-text-on-primary)] transition hover:bg-[var(--ita-color-bg-fill-primary-hover)]"
-              >
-                <span>Orçamento</span>
-                <ArrowUpRightIcon size={16} />
-              </a>
-            ) : (
-              <a
-                href={buildOmnibeesUrl({ sourceSection: currentPath })}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  trackConversionEvent(
-                    "omnibees_booking_click",
-                    `header_${currentPath}`
-                  )
-                }
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--ita-color-bg-fill-primary)] px-5 py-2.5 text-sm font-medium text-[var(--ita-color-text-on-primary)] transition hover:bg-[var(--ita-color-bg-fill-primary-hover)]"
-              >
-                <span>Reservar</span>
-                <ArrowUpRightIcon size={16} />
-              </a>
-            )}
+            <a
+              href={buildWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackConversionEvent("whatsapp_click", `header_${currentPath}`)}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--ita-color-bg-fill-primary)] px-5 py-2.5 text-sm font-medium text-[var(--ita-color-text-on-primary)] transition hover:bg-[var(--ita-color-bg-fill-primary-hover)]"
+            >
+              <span>Falar no WhatsApp</span>
+              <ArrowUpRightIcon size={16} />
+            </a>
 
             <button
               ref={menuBtnRef}
@@ -248,8 +224,8 @@ export function InternalHeader({
             <div>
               <div className="flex items-center justify-between">
                 <img
-                  src="/brand/logo-itamambuca-mono-light.svg"
-                  alt="Itamambuca Eco Resort"
+                  src="/media/logo/solar-do-forte-logo-branca.svg"
+                  alt="Solar do Forte"
                   width={136}
                   height={42}
                   className="h-9 w-auto"
@@ -300,33 +276,18 @@ export function InternalHeader({
                   {RESORT_FACTS.telefoneExibicao}
                 </strong>
               </p>
-              {ctaVariant === "orcamento" ? (
-                <a
-                  href="#orcamento"
-                  onClick={() => {
-                    trackConversionEvent("orcamento_click", "wedding_drawer");
-                    setMenuOpen(false);
-                  }}
-                  className="mt-2 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[var(--accent-on-dark)] px-6 py-3 font-medium text-[var(--bg-dark)] transition hover:opacity-90"
-                >
-                  Solicitar orçamento
-                </a>
-              ) : (
-                <a
-                  href={buildOmnibeesUrl({ sourceSection: `${currentPath}_drawer` })}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    trackConversionEvent(
-                      "omnibees_booking_click",
-                      `drawer_${currentPath}`
-                    )
-                  }
-                  className="mt-2 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[var(--accent-on-dark)] px-6 py-3 font-medium text-[var(--bg-dark)] transition hover:opacity-90"
-                >
-                  Consultar disponibilidade
-                </a>
-              )}
+              <a
+                href={buildWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => {
+                  trackConversionEvent("whatsapp_click", `drawer_${currentPath}`);
+                  setMenuOpen(false);
+                }}
+                className="mt-2 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[var(--accent-on-dark)] px-6 py-3 font-medium text-[var(--bg-dark)] transition hover:opacity-90"
+              >
+                Consultar valores no WhatsApp
+              </a>
             </div>
           </div>
         </div>
