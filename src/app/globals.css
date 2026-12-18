@@ -340,7 +340,7 @@ html[data-revisao="1"] .data-pendente {
   text-align: left;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(2.6rem, 5.6vw + .6rem, 5.75rem);
+  font-size: clamp(2.3rem, 5.2vw + .5rem, 5.4rem);
   line-height: 1.04;
   letter-spacing: -.02em;
   text-wrap: balance;
@@ -363,7 +363,7 @@ html[data-revisao="1"] .data-pendente {
 @media (max-width: 768px) {
   .solar-hero-root > .mx-auto { justify-content: flex-start; }
   .hero-title-wrap { margin-top: auto; padding-top: 1.5rem; padding-bottom: .75rem; }
-  .hero-h1-left { font-size: clamp(2.6rem, 5.6vw + .6rem, 5.75rem); }
+  .hero-h1-left { font-size: clamp(2.3rem, 5.2vw + .5rem, 5.4rem); }
   .hero-reserva-eyebrow { display: inline-flex; order: 1; margin: .5rem 0 .25rem; }
   .hero-title-wrap { order: 2; }
   .hero-bottom-wrap { order: 3; }

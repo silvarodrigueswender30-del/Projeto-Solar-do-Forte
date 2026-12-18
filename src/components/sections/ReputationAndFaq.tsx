@@ -32,13 +32,13 @@ export function ReputationAndFaq() {
           <p className="text-center text-sm font-semibold uppercase tracking-[0.14em] text-[var(--text-secondary)]">
             Dados públicos e canais verificados
           </p>
-          <div className="mt-6 grid grid-cols-2 gap-6 lg:grid-cols-4">
+          <div className="mt-6 mx-auto grid w-full max-w-[1050px] grid-cols-3 items-center justify-items-center gap-x-3 gap-y-6">
             {CREDENTIALS.map((cred) => (
-              <div key={cred.title} className="text-center">
-                <p className="font-display text-lg font-semibold text-[var(--text-primary)] sm:text-xl">
+              <div key={cred.title} className="w-full min-w-0 text-center">
+                <p className="font-display text-base font-semibold text-[var(--text-primary)] sm:text-xl">
                   {cred.title}
                 </p>
-                <p className="mt-1 text-sm text-[var(--text-secondary)]">{cred.sub}</p>
+                <p className="mt-1 text-xs text-[var(--text-secondary)] sm:text-sm">{cred.sub}</p>
               </div>
             ))}
           </div>
