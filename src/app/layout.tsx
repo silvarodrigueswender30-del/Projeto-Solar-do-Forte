@@ -29,11 +29,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Solar do Forte | Apart-hotel na Lagoinha, Ubatuba",
+    default: "Solar do Forte Flats | Apart-hotel na Lagoinha, Ubatuba",
     template: "%s | Solar do Forte",
   },
   description:
-    "Flats de 20 m² com cozinha equipada, café da manhã na cobertura e piscina com hidro na Praia da Lagoinha, Ubatuba. Fale direto com o Solar do Forte.",
+    "Flats de 20 m² com cozinha equipada e piscina com hidro na Praia da Lagoinha, Ubatuba. Fale direto com o Solar do Forte Flats.",
   alternates: {
     canonical: "/",
   },
@@ -46,9 +46,9 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     url: SITE_URL,
     siteName: RESORT_FACTS.nome,
-    title: "Solar do Forte | Apart-hotel na Lagoinha, Ubatuba",
+    title: "Solar do Forte Flats | Apart-hotel na Lagoinha, Ubatuba",
     description:
-      "Flats de 20 m² com cozinha equipada, café da manhã na cobertura e piscina com hidro na Praia da Lagoinha, Ubatuba.",
+      "Flats de 20 m² com cozinha equipada e piscina com hidro na Praia da Lagoinha, Ubatuba.",
     images: [
       {
         url: "/video/hero/poster.webp",
@@ -60,9 +60,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Solar do Forte | Ubatuba - SP",
-    description:
-      "Flats de 20 m² com cozinha equipada, café da manhã na cobertura e piscina com hidro na Praia da Lagoinha.",
+    title: "Solar do Forte Flats | Ubatuba - SP",
+    description: "Flats de 20 m² com cozinha equipada e piscina com hidro na Praia da Lagoinha.",
     images: ["/video/hero/poster.webp"],
   },
 };

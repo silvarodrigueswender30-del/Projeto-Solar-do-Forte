@@ -17,15 +17,13 @@ import { HeroVideoBackground } from "../ui/HeroVideoBackground";
 import { RichTitle } from "../ui/RichTitle";
 
 const NAV_LINKS = [
-  { href: "/#essencia", label: "Sobre a Pousada" },
-  { href: "/acomodacoes", label: "Acomodações (Hotel, Hostel e Camping)" },
-  { href: "/gastronomia", label: "Gastronomia (Taioba e Bares)" },
-  { href: "/spa-armazen", label: "SPA ArmaZen" },
-  { href: "/lazer-e-eco", label: "Lazer, Piscinas e Centro Náutico" },
-  { href: "/casamentos-e-eventos", label: "Casamentos e Eventos" },
+  { href: "/#essencia", label: "Sobre o Solar" },
+  { href: "/acomodacoes", label: "Flats e estrutura" },
+  { href: "/#showcase", label: "Piscina e jardim" },
+  { href: "/#depoimentos", label: "Avaliações" },
   { href: "/galeria", label: "Galeria" },
-  { href: "/localizacao", label: "Localização em Itamambuca" },
-  { href: "/faq", label: "Perguntas Frequentes" },
+  { href: "/localizacao", label: "Localização na Lagoinha" },
+  { href: "/faq", label: "Perguntas frequentes" },
 ];
 
 // H1 em exatamente 3 linhas
