@@ -26,12 +26,8 @@ const NAV_LINKS = [
   { href: "/faq", label: "Perguntas frequentes" },
 ];
 
-// H1 em exatamente 3 linhas
-const HERO_H1_LINES = [
-  "Em Ubatuba,",
-  "o descanso começa",
-  "na *Lagoinha*.",
-] as const;
+// Título emocional com a localização como prova secundária
+const HERO_H1 = "Hospitalidade de família, em *Ubatuba*.";
 
 export function HeroSplit() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -81,8 +77,8 @@ export function HeroSplit() {
             <div className="col-span-7 flex items-center justify-end gap-3 lg:col-span-8">
               {/* Bloco superior direito em vidro neutro */}
               <div className="hero-btn-glass hidden min-h-11 flex-col justify-center rounded-[10px] px-3.5 py-1.5 text-right text-xs leading-tight font-medium lg:flex">
-                <span className="block opacity-90">Apart-hotel</span>
-                <span>Flats de 20 m² · Lagoinha</span>
+                <span className="block opacity-90">Flats em Ubatuba</span>
+                <span>Flats de 20 m² · Praia da Lagoinha</span>
               </div>
 
               <nav aria-label="Ações rápidas do topo" className="flex items-center gap-2.5">
@@ -129,32 +125,21 @@ export function HeroSplit() {
           </header>
 
           {/* H1 alinhado à esquerda (colunas 1-6, ~31%-53% altura desktop, ~40% mobile) */}
-          <div className="my-auto pt-2 pb-8 md:pt-4 md:pb-12 lg:my-0 lg:p-0 lg:absolute lg:top-[31%] lg:left-16 lg:w-auto lg:max-w-[56%]">
-            <h1 className="hero-h1-left">
-              {HERO_H1_LINES.map((line, i) => (
-                <span key={line} className="hero-h1-line">
-                  <span
-                    className="hero-line"
-                    style={{ ["--line-delay" as string]: `${140 + i * 90}ms` }}
-                  >
-                    <RichTitle text={line} />
-                  </span>
-                </span>
-              ))}
-            </h1>
+          <div className="hero-title-wrap my-auto pt-2 pb-8 md:pt-4 md:pb-12 lg:my-0 lg:p-0 lg:absolute lg:top-[31%] lg:left-16 lg:w-auto lg:max-w-[56%]">
+            <h1 className="hero-h1-left"><RichTitle text={HERO_H1} /></h1>
           </div>
 
-          {/* Marcação 1 (canto inferior esquerdo): eyebrow intencional em laranja-sol com filete */}
-          <p className="hidden items-center gap-3 text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--laranja-sol)] drop-shadow-sm lg:flex lg:absolute lg:bottom-[max(72px,11%)] lg:left-16">
+          {/* Sinalização da reserva direta também visível no mobile */}
+          <p className="hero-reserva-eyebrow hidden items-center gap-3 text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--laranja-sol)] drop-shadow-sm lg:flex lg:absolute lg:bottom-[max(72px,11%)] lg:left-16">
             <span>Reserva Direta</span>
             <span aria-hidden="true" className="inline-block h-px w-7 bg-[var(--laranja-sol)]" />
           </p>
 
           {/* Marcação 2 + Botão Falar no WhatsApp (left 29%, mesma base do card à direita) */}
-          <div className="flex flex-col gap-3 lg:contents">
+          <div className="hero-bottom-wrap flex flex-col gap-3 lg:contents">
             <div className="flex flex-col gap-3 lg:absolute lg:bottom-[max(44px,7%)] lg:left-[29%] lg:gap-4">
               <p className="hero-sub">
-                Flats de 20 m² com cozinha completa e piscina com hidro, para 2 a 4 pessoas.
+                Flats com cozinha completa, piscina com hidro e jardim, a poucos minutos do mar.
               </p>
 
               <button

@@ -6,10 +6,12 @@ import { LeafIcon, WavesIcon } from "../ui/Icons";
 import { MediaSlot } from "../ui/MediaSlot";
 
 const MARQUEE_PHRASES = [
-  "Praia da Lagoinha",
-  "Flats com cozinha equipada",
-  "Piscina com hidromassagem",
-  "Ubatuba · Sul do litoral",
+  "Sol e descanso",
+  "Cozinha completa",
+  "Piscina com hidro",
+  "Jardim e terraço",
+  "Café na cobertura",
+  "Atendimento direto",
 ];
 
 export function ShowcaseMarquee() {
@@ -308,7 +310,7 @@ export function ShowcaseMarquee() {
                   muted
                   loop
                   playsInline
-                  preload="metadata"
+                  preload="none"
                   style={{ objectPosition: media.focalPoint }}
                   aria-label={media.alt}
                   className="relative z-[1] h-full w-full object-cover"

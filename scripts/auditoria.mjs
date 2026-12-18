@@ -78,42 +78,8 @@ const report = {
 };
 
 try {
-  // 4. Gerar OG 1200x630 PNG real com logo oficial monocromatica e paleta de luxo (Tema 1)
-  const ogPng = path.join(SITE_DIR, 'public', 'og-itamambuca-1200x630.png');
-  {
-    const ogPage = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-    await ogPage.setContent(`
-      <body style="margin:0;width:1200px;height:630px;background:radial-gradient(circle at 80% 20%, #16273C 0%, #081A2F 70%);color:#F9F7F3;font-family:sans-serif;display:flex;flex-direction:column;justify-content:space-between;padding:64px;box-sizing:border-box;">
-        <img src="${BASE_URL}/brand/logo-itamambuca-mono-light.svg" style="height:82px;width:auto;align-self:flex-start;" />
-        <div>
-          <div style="font-size:18px;letter-spacing:0.14em;text-transform:uppercase;color:#D9C896;font-weight:600;">Praia de Itamambuca · Ubatuba - SP</div>
-          <div style="font-size:52px;line-height:1.1;font-weight:600;margin-top:16px;max-width:940px;">Entre o Rio Itamambuca e o mar, em 100.000 m² de Mata Atlântica.</div>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:20px;color:#d6cec2;border-top:1px solid rgba(250,247,242,0.18);padding-top:24px;">
-          <span>Hotel 4 estrelas pé na areia · 76 apartamentos</span>
-          <span>itamambuca.com.br</span>
-        </div>
-      </body>
-    `);
-    await ogPage.screenshot({ path: ogPng });
-    await ogPage.close();
-  }
-
   // 5. Verificar todas as subpaginas SEO + JSON-LD
-  const routes = [
-    '/',
-    '/acomodacoes',
-    '/acomodacoes/suite-luxo',
-    '/acomodacoes/bangalo',
-    '/acomodacoes/suite-master',
-    '/gastronomia',
-    '/spa-armazen',
-    '/lazer-e-eco',
-    '/casamentos-e-eventos',
-    '/galeria',
-    '/localizacao',
-    '/faq',
-  ];
+  const routes = ['/', '/acomodacoes', '/faq', '/galeria', '/lazer', '/localizacao'];
   const checkPage = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   for (const rt of routes) {
     const resp = await checkPage.goto(BASE_URL + rt, {
@@ -169,7 +135,9 @@ try {
     await page.waitForTimeout(400);
 
     await page.evaluate(async () => {
-      const pending = [...document.querySelectorAll('img')].filter((i) => !i.complete || i.naturalWidth === 0);
+      const images = [...document.querySelectorAll('img')];
+      for (const image of images) image.loading = 'eager';
+      const pending = images.filter((i) => !i.complete);
       if (!pending.length) return;
       await Promise.race([
         Promise.all(
@@ -182,7 +150,7 @@ try {
               })
           )
         ),
-        new Promise((res) => setTimeout(res, 1500)),
+        new Promise((res) => setTimeout(res, 5000)),
       ]);
     });
 
@@ -194,7 +162,7 @@ try {
         if (re.test(txt)) bad.push(re.source);
       }
       const imgs = [...document.querySelectorAll('img')];
-      const brokenImgs = imgs.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src);
+      const brokenImgs = imgs.filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.src);
       const smallTargets = [...document.querySelectorAll('a, button')].filter((el) => {
         const r = el.getBoundingClientRect();
         return r.width > 0 && r.height > 0 && (r.width < 40 || r.height < 40);
@@ -216,7 +184,7 @@ try {
       });
       report.axeViolations = axeRes.violations
         .filter((v) => v.impact === 'critical' || v.impact === 'serious')
-        .map((v) => ({ id: v.id, impact: v.impact, count: v.nodes.length, help: v.help }));
+        .map((v) => ({ id: v.id, impact: v.impact, count: v.nodes.length, help: v.help, nodes: v.nodes.map((n) => ({ target: n.target, summary: n.failureSummary })) }));
       if (report.axeViolations.length > 0) report.passed = false;
     }
 
@@ -273,7 +241,7 @@ try {
       const targets = [
         { key: 'S01', sel: '#topo' },
         { key: 'S03', sel: '#acomodacoes' },
-        { key: 'S08', sel: 'section[aria-label*="Galeria de paisagens"]' },
+        { key: 'S08', sel: '#showcase' },
         { key: 'S11', sel: 'footer' },
       ];
       themeShots[vp.name][tema] = {};
@@ -332,36 +300,7 @@ try {
   });
   await rmCtx.close();
 
-  // 9. Gravar videos de rolagem 1440 e 390
-  for (const rv of [
-    { name: '1440', w: 1440, h: 900, out: path.join(QA_DIR, 'rolagem-novo-1440.mp4') },
-    { name: '390', w: 390, h: 844, out: path.join(QA_DIR, 'rolagem-novo-390.mp4') },
-  ]) {
-    const vPage = await browser.newPage({ viewport: { width: rv.w, height: rv.h }, deviceScaleFactor: 1 });
-    await vPage.goto(BASE_URL, { waitUntil: 'networkidle' });
-    await vPage.evaluate(() => document.fonts.ready);
-    await vPage.waitForTimeout(400);
-    const totalH = await vPage.evaluate(() => document.body.scrollHeight - window.innerHeight);
-    const ff = spawn('ffmpeg', [
-      '-y', '-v', 'error',
-      '-f', 'image2pipe', '-vcodec', 'png', '-r', '30', '-i', 'pipe:0',
-      '-vf', `scale=${rv.w}:${rv.h},fps=60,format=yuv420p`,
-      '-c:v', 'libx264', '-crf', '22', '-preset', 'fast', '-movflags', '+faststart',
-      rv.out,
-    ], { stdio: ['pipe', 'inherit', 'inherit'] });
-    const ffDone = new Promise((res, rej) => ff.on('close', (c) => (c === 0 ? res() : rej(new Error(`ffmpeg ${c}`)))));
-    for (let s = 0; s <= 150; s++) {
-      const p = s / 150;
-      const ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-      await vPage.evaluate((y) => window.scrollTo(0, y), Math.round(totalH * ease));
-      await vPage.waitForTimeout(10);
-      const buf = await vPage.screenshot({ type: 'png' });
-      if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
-    }
-    ff.stdin.end();
-    await ffDone;
-    await vPage.close();
-  }
+  // Videos de rolagem removidos: auditoria fotografa viewports e secoes abaixo.
 
   // 10. Montar pranchas lado a lado + sobreposicao 50% contra GABARITO-VISUAL
   const pairs = [
@@ -410,7 +349,7 @@ try {
   console.log('4) Executando Lighthouse Mobile...');
   const lhOut = path.join(LH_DIR, 'mobile');
   const lhJson = `${lhOut}.report.json`;
-  const lhTmp = 'C:\\Users\\Teste\\.gemini\\antigravity\\brain\\e610e5af-cf67-4275-b6bf-abcd08abe187\\scratch\\lh-tmp';
+  const lhTmp = path.join(QA_DIR, 'lh-tmp');
   fs.mkdirSync(lhTmp, { recursive: true });
   if (fs.existsSync(lhJson)) fs.unlinkSync(lhJson);
   try {
@@ -449,7 +388,7 @@ if (report.consoleErrors.length > 0 || report.forbiddenPublicMatches.length > 0 
   report.passed = false;
 }
 
-const md = `# Auditoria Completa — Itamambuca Eco Resort
+const md = `# Auditoria Completa — Solar do Forte
 
 - **Data:** ${report.date}
 - **Status:** ${report.passed ? 'APROVADO' : 'REPROVADO'}

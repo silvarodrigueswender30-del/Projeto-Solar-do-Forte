@@ -7,12 +7,7 @@ import { MapPinIcon } from "../ui/Icons";
 import { MediaSlot } from "../ui/MediaSlot";
 import { RichTitle } from "../ui/RichTitle";
 
-const H2_LINES = [
-  "Na Lagoinha,",
-  "a autonomia de um flat",
-  "com o cuidado de um",
-  "*apart-hotel*.",
-] as const;
+const H2_LINES = ["Um endereço de sol, jardim e *descanso*."] as const;
 
 /**
  * Seção 3 — Apresentação Editorial da Pousada Solar do Forte
@@ -160,24 +155,15 @@ export function EditorialOverview() {
             id="sobre-heading"
             className="font-display text-[clamp(30px,3.4vw,48px)] leading-[1.15] font-medium tracking-[-0.02em] text-[var(--text-primary)]"
           >
-            {H2_LINES.map((line) => (
-              <span key={line} className="block overflow-hidden">
-                <span className="editorial-h2-line block">
-                  <RichTitle text={line} />
-                </span>
-              </span>
-            ))}
+            <span className="editorial-h2-line block"><RichTitle text={H2_LINES[0]} /></span>
           </h2>
 
           <div className="mt-7 max-w-[56ch] space-y-4 text-base leading-relaxed text-[var(--text-secondary)]">
             <p className="editorial-copy-fade">
-              Aproveite o café da manhã self-service na cobertura, prepare refeições na cozinha do próprio flat e caminhe poucos minutos
-              até o mar calmo da Praia da Lagoinha, em um ambiente arborizado e familiar.
+              O dia começa com café da manhã self-service na cobertura e segue entre a piscina, o jardim e a Praia da Lagoinha, a poucos minutos a pé.
             </p>
             <p className="editorial-copy-fade">
-              Cada flat tem 20 m², cama de casal e solteiro, ar-condicionado, sacada,
-              fogão, forno, geladeira e cafeteira. Na área comum, piscina com hidro,
-              jardim, churrasqueira, jogos e sala de TV.
+              Cada flat de 20 m² acomoda de 2 a 4 pessoas, com cama de casal e solteiro, ar-condicionado, sacada e cozinha completa: fogão, forno, geladeira e cafeteira.
             </p>
           </div>
 

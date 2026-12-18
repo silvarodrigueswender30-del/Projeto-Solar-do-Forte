@@ -54,7 +54,7 @@ export function ReputationAndFaq() {
                 Perguntas frequentes
               </h2>
               <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
-                Informações objetivas sobre os flats, área de lazer, localização na Lagoinha e contato direto.
+                Informações objetivas sobre os flats, a área de lazer e o contato direto.
               </p>
             </div>
           </div>

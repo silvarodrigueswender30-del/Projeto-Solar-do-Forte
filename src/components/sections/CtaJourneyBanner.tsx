@@ -68,10 +68,10 @@ export function CtaJourneyBanner() {
 
         <div className="relative z-10 max-w-2xl p-6 sm:p-10 lg:p-14">
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--accent-on-dark)]">
-            Reserva direta · Apart-hotel
+            Reserva direta · Flats em Ubatuba
           </p>
           <h2 className="mt-2 font-display text-[32px] leading-[1.1] font-medium tracking-[-0.03em] text-[var(--text-inverse)] sm:text-[52px] lg:text-[64px]">
-            <RichTitle text="Consulte datas direto com a *equipe*." />
+            <RichTitle text="Reserve seus dias de *descanso*." />
           </h2>
 
           <div className="mt-7 flex flex-wrap gap-3">

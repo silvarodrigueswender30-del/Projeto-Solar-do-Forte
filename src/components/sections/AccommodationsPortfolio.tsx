@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ACCOMMODATIONS_DATA, RESORT_FACTS } from "../../config/facts.config";
 import { MEDIA_SLOTS } from "../../config/media.config";
-import { ArrowUpRightIcon, MapPinIcon } from "../ui/Icons";
+import { ArrowUpRightIcon, BedSuiteIcon, CompassIcon, MapPinIcon, UtensilsIcon } from "../ui/Icons";
 import { MediaSlot } from "../ui/MediaSlot";
 import { BookingModal } from "../ui/BookingModal";
 import { RichTitle } from "../ui/RichTitle";
@@ -289,25 +289,33 @@ export function AccommodationsPortfolio() {
               return (
                 <article
                   key={item.id}
-                  className="portfolio-card-item group relative h-[370px] overflow-hidden rounded-[16px] bg-[var(--bg-dark-elevated)] sm:h-[520px] lg:h-[711px] lg:rounded-[30px]"
+                  className="portfolio-card-item group relative h-[370px] overflow-hidden rounded-[16px] bg-[var(--bg-dark-elevated)] sm:h-[520px] lg:h-[600px] lg:rounded-[30px]"
                 >
-                  <div className="h-full w-full [transition:transform_0.8s_ease] group-hover:scale-[1.2]">
-                    <MediaSlot
-                      src={media.src}
-                      srcSet={media.srcSet}
-                      sizes="(max-width: 767px) 100vw, 50vw"
-                      alt={media.alt}
-                      placeholderLabel={media.placeholderLabel}
-                      tone={media.tone}
-                      focalPoint={media.focalPoint}
-                      labelPosition="top-left"
-                    />
+                  <div className="h-full w-full [transition:transform_0.8s_ease] group-hover:scale-[1.04]">
+                    {media.src ? (
+                      <MediaSlot
+                        src={media.src}
+                        srcSet={media.srcSet}
+                        sizes="(max-width: 767px) 100vw, 50vw"
+                        alt={media.alt}
+                        placeholderLabel={media.placeholderLabel}
+                        tone={media.tone}
+                        focalPoint={media.focalPoint}
+                        labelPosition="top-left"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full flex-col items-center justify-start bg-[var(--bg-dark-elevated)] pt-10 text-[var(--text-inverse-muted)] sm:pt-12">
+                        <span className="flex h-24 w-24 items-center justify-center rounded-full border border-white/20 bg-white/5 text-[var(--dourado-areia)] sm:h-28 sm:w-28">
+                          {item.id === "flat" ? <BedSuiteIcon size={42} /> : item.id === "cozinha" ? <UtensilsIcon size={42} /> : <CompassIcon size={42} />}
+                        </span>
+                      </div>
+                    )}
                   </div>
 
-                  <div
+                  {media.src && <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/82 via-black/45 to-transparent"
-                  />
+                  />}
 
                   <Link
                     href={item.href}
@@ -340,7 +348,7 @@ export function AccommodationsPortfolio() {
                       ))}
                     </div>
                     <h3 className="font-display text-2xl font-medium tracking-tight text-[var(--text-inverse)] sm:text-[28px]">
-                      {item.titulo} · {item.metragem}
+                      {item.titulo}
                     </h3>
                     <p className="mt-1.5 max-w-lg text-base leading-relaxed text-[var(--text-inverse-muted)]">
                       {item.resumo}
@@ -355,7 +363,7 @@ export function AccommodationsPortfolio() {
             })}
 
             {/* Card 5: mapa ilustrativo e endereço oficial */}
-            <article className="portfolio-card-item group relative flex h-[370px] flex-col justify-between overflow-hidden rounded-[16px] bg-[var(--bg-surface)] p-6 text-[var(--text-primary)] sm:h-[520px] lg:h-[711px] lg:rounded-[30px] lg:p-8">
+            <article className="portfolio-card-item group relative flex h-[370px] flex-col justify-between overflow-hidden rounded-[16px] bg-[var(--bg-surface)] p-6 text-[var(--text-primary)] sm:h-[520px] md:col-span-2 lg:h-[460px] lg:rounded-[30px] lg:p-8">
               <div className="relative z-10 flex items-center justify-between gap-4">
                 <span className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--bg-page)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] shadow-sm">
                   <MapPinIcon size={17} className="text-[var(--accent)]" />

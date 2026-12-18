@@ -12,7 +12,7 @@ import { RichTitle } from "../ui/RichTitle";
 const PILLARS = [
   {
     id: "01",
-    title: "Autonomia com cozinha completa",
+    title: "Cozinha completa",
     mediaId: "pill-familias",
     href: "/acomodacoes",
     details:
@@ -20,7 +20,7 @@ const PILLARS = [
   },
   {
     id: "02",
-    title: "Piscina com hidro e jardim",
+    title: "Piscina com hidro",
     mediaId: "pill-casais",
     href: "/acomodacoes",
     details:
@@ -28,7 +28,7 @@ const PILLARS = [
   },
   {
     id: "03",
-    title: "Lazer para família e amigos",
+    title: "Jardim e terraço",
     mediaId: "pill-casamentos",
     href: "/acomodacoes",
     details:
@@ -36,7 +36,7 @@ const PILLARS = [
   },
   {
     id: "04",
-    title: "Caminhada curta até a Lagoinha",
+    title: "Café na cobertura",
     mediaId: "pill-eco",
     href: "/localizacao",
     details:
@@ -86,7 +86,7 @@ export function ExperiencesPills() {
             Ritmos da estadia
           </p>
           <h2 className="mt-2 font-display text-[34px] leading-[1.12] font-medium tracking-[-0.03em] sm:text-[44px] lg:text-[48px]">
-            <RichTitle text="Dias leves entre a piscina e a *praia*." />
+            <RichTitle text="Entre a piscina, o jardim e o *mar*." />
           </h2>
           <Link
             href="/lazer"

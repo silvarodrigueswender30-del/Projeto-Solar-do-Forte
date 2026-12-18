@@ -251,28 +251,17 @@ html[data-revisao="1"] .data-pendente {
   z-index: 2;
   pointer-events: none;
   background:
-    /* topo: sustenta a logo e o header */
-    linear-gradient(180deg, rgba(0, 0, 0, 0.70) 0%, rgba(0, 0, 0, 0.34) 16%, rgba(0, 0, 0, 0) 38%),
-    /* base: sustenta os botões e textos de apoio */
-    linear-gradient(0deg, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.48) 26%, rgba(0, 0, 0, 0) 56%),
-    /* lateral esquerda: sustenta o título sobre a fachada clara */
-    linear-gradient(90deg, rgba(0, 0, 0, 0.66) 0%, rgba(0, 0, 0, 0.30) 46%, rgba(0, 0, 0, 0) 80%),
-    /* apoio localizado atrás da logo */
-    radial-gradient(50% 40% at 8% 10%, rgba(0, 0, 0, 0.50), rgba(0, 0, 0, 0)),
-    /* véu uniforme leve */
-    linear-gradient(0deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.08));
+    linear-gradient(90deg, rgba(0,0,0,.50) 0%, rgba(0,0,0,.34) 34%, rgba(0,0,0,.14) 68%, transparent 100%),
+    linear-gradient(180deg, rgba(0,0,0,.38) 0%, rgba(0,0,0,.16) 26%, transparent 58%),
+    linear-gradient(0deg, rgba(0,0,0,.52) 0%, rgba(0,0,0,.30) 28%, rgba(0,0,0,.10) 58%, transparent 100%);
 }
-
-/* toque de luz suave para o vídeo não ficar lavado */
-.solar-hero-root::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: radial-gradient(120% 70% at 50% 108%, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 60%);
+@media (max-width: 768px) {
+  .solar-hero-root::before {
+    background:
+      linear-gradient(180deg, rgba(0,0,0,.40) 0%, transparent 28%),
+      linear-gradient(0deg, rgba(0,0,0,.68) 0%, rgba(0,0,0,.48) 34%, rgba(0,0,0,.22) 68%, transparent 100%);
+  }
 }
-
 .solar-hero-root > *:not(.solar-hero-bg) {
   position: relative;
   z-index: 3;
@@ -283,7 +272,6 @@ html[data-revisao="1"] .data-pendente {
   width: auto;
   filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.60));
 }
-
 @media (max-width: 768px) {
   .hero-logo {
     height: 64px;
@@ -295,7 +283,7 @@ html[data-revisao="1"] .data-pendente {
   line-height: 1.5;
   max-width: 46ch;
   color: rgba(255, 255, 255, 0.94);
-  text-shadow: 0 1px 16px rgba(0, 0, 0, 0.60);
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.50);
 }
 
 .hero-btn-glass {
@@ -345,23 +333,25 @@ html[data-revisao="1"] .data-pendente {
   background: var(--areia-clara);
 }
 
-/* H1 alinhado a esquerda em exatamente 3 linhas */
+/* H1 editorial, responsivo e sem recorte de ascendentes/descendentes */
 .hero-h1-left {
+  max-width: 16ch;
   margin: 0;
   text-align: left;
   font-family: var(--font-display);
   font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -0.015em;
-  word-spacing: 0.04em;
+  font-size: clamp(2.6rem, 5.6vw + .6rem, 5.75rem);
+  line-height: 1.04;
+  letter-spacing: -.02em;
+  text-wrap: balance;
   color: #fff;
-  text-shadow: 0 2px 28px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.35);
-  font-size: clamp(25px, 6.8vw, 32px);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .45);
 }
 
 /* Palavra em destaque nos títulos (sem itálico, sem sublinhado, sem negrito extra) */
 .destaque {
   color: var(--destaque-cor, var(--ambar-destaque-claro));
+  font-weight: inherit;
 }
 
 [data-surface="dark"] .destaque,
@@ -370,30 +360,17 @@ html[data-revisao="1"] .data-pendente {
   --destaque-cor: var(--laranja-sol);
 }
 
-.hero-h1-line {
-  display: block;
-  overflow: hidden;
-  white-space: nowrap;
+@media (max-width: 768px) {
+  .solar-hero-root > .mx-auto { justify-content: flex-start; }
+  .hero-title-wrap { margin-top: auto; padding-top: 1.5rem; padding-bottom: .75rem; }
+  .hero-h1-left { font-size: clamp(2.6rem, 5.6vw + .6rem, 5.75rem); }
+  .hero-reserva-eyebrow { display: inline-flex; order: 1; margin: .5rem 0 .25rem; }
+  .hero-title-wrap { order: 2; }
+  .hero-bottom-wrap { order: 3; }
+  .hero-bottom-wrap { margin-bottom: auto; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+  .hero-sub { max-width: 40ch; font-size: clamp(1.0625rem, .9rem + .45vw, 1.375rem); }
+  .hero-btn-primary { min-height: 56px; font-size: 16px; }
 }
-
-@media (max-width: 389px) {
-  .hero-h1-left {
-    font-size: clamp(20px, 6.3vw, 25px);
-  }
-}
-
-@media (min-width: 768px) {
-  .hero-h1-left {
-    font-size: clamp(32px, 4.3vw, 52px);
-  }
-}
-
-@media (min-width: 1024px) {
-  .hero-h1-left {
-    font-size: clamp(38px, 4.1vw, 62px);
-  }
-}
-
 /* =========================================================
  * SOLAR HERO FULL-SCREEN VIDEO (GPU-OPTIMIZED) + MARQUEE
  * ========================================================= */
@@ -402,7 +379,7 @@ html[data-revisao="1"] .data-pendente {
   inset: 0;
   z-index: 0;
   overflow: hidden;
-  background: var(--hero-scrim) url("/video/hero/poster.webp") 55% 48% / cover no-repeat;
+  background: var(--hero-scrim) url("/video/hero/poster-mobile-optimized.webp") 50% 48% / cover no-repeat;
 }
 
 .solar-hero-video {
@@ -413,16 +390,22 @@ html[data-revisao="1"] .data-pendente {
   object-fit: cover;
   object-position: 55% 48%;
   display: block;
-  filter: saturate(1.06) contrast(1.04);
+  filter: saturate(1.08) contrast(1.03);
   transform: translateZ(0);
   backface-visibility: hidden;
   will-change: transform;
 }
 
+@media (min-width: 768px) {
+  .solar-hero-bg {
+    background-position: 55% 48%;
+    background-image: url("/video/hero/poster.webp");
+  }
+}
+
 @media (max-width: 767px) {
   .solar-hero-bg {
     background-position: 50% 48%;
-    background-image: url("/video/hero/poster-mobile.webp");
   }
   .solar-hero-video {
     object-position: 50% 50%;
@@ -455,11 +438,11 @@ html[data-revisao="1"] .data-pendente {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--texto-sobre-claro-suave);
+  color: var(--indigo-noturno);
   font-size: 0.86rem;
   font-weight: 500;
   letter-spacing: -0.01em;
-  opacity: 0.86;
+  opacity: 1;
 }
 
 @keyframes solarMarqueeScroll {
