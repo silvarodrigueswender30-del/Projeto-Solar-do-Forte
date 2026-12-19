@@ -54,8 +54,8 @@ export function EditorialFooter() {
               Explorar o Solar do Forte
             </p>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1">
-              {FOOTER_NAV.map((item) => (
-                <li key={item.href}>
+              {FOOTER_NAV.map((item, idx) => (
+                <li key={`${item.href}-${idx}`}>
                   <Link
                     href={item.href}
                     className="inline-flex min-h-11 min-w-11 items-center text-sm text-[var(--text-inverse)] transition hover:text-[var(--accent-on-dark)]"

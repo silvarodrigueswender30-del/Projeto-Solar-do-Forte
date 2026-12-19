@@ -1,11 +1,6 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
 
-:root {
-  --font-jakarta: "Plus Jakarta Sans", "Aptos", "Segoe UI", system-ui, sans-serif;
-  --font-inter: "Inter", Arial, "Helvetica Neue", system-ui, sans-serif;
-}
-
 @theme inline {
   --font-display: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
   --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
