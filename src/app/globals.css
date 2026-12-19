@@ -180,29 +180,94 @@ body {
   overflow: hidden;
 }
 
-/* Preloader leve CSS puro */
-@keyframes preloader-exit {
-  0%,
-  55% {
-    transform: translate3d(0, 0, 0);
-    opacity: 1;
-  }
-  100% {
-    transform: translate3d(0, -120%, 0);
-    opacity: 0;
-    visibility: hidden;
-  }
+/* Preloader de entrada minimalista */
+.preloader-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 24px;
+  color: #f8f1e4;
+  background: #173c3b;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 520ms ease, visibility 520ms ease;
 }
 
-.preloader-banner {
-  animation: preloader-exit 650ms var(--ease-smooth) forwards;
+.preloader-screen.is-leaving { opacity: 0; visibility: hidden; }
+
+.preloader-content {
+  position: relative;
+  display: flex;
+  width: min(100%, 560px);
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.preloader-logo-primary {
+  display: block;
+  width: min(58vw, 270px);
+  height: auto;
+  animation: preloader-arrive 800ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+.preloader-caption {
+  margin: 0;
+  color: rgba(248, 241, 228, .78);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .12em;
+  text-align: center;
+}
+
+.preloader-caption span {
+  padding: 0 5px;
+  color: #ed9a12;
+}
+
+.preloader-progress {
+  position: relative;
+  display: block;
+  width: 88px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(248, 241, 228, .16);
+}
+
+.preloader-progress span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 38%;
+  border-radius: inherit;
+  background: var(--dourado-areia);
+  animation: preloader-progress 1.1s ease-in-out infinite;
+}
+
+@keyframes preloader-arrive {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes preloader-progress {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(270%); }
+}
+
+@media (max-width: 520px) {
+  .preloader-content { gap: 17px; }
+  .preloader-logo-primary { width: min(64vw, 230px); }
 }
 
 /* Prefers reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .preloader-banner {
-    display: none !important;
-  }
+  .preloader-screen { transition-duration: 1ms; }
+  .preloader-logo-primary,
+  .preloader-progress span { animation: none !important; }
   .marquee-track,
   .hero-line,
   .hero-control-enter,

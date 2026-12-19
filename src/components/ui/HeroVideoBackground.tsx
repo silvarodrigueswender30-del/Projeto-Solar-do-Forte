@@ -53,7 +53,7 @@ export function HeroVideoBackground() {
     return () => observer.disconnect();
   }, [mode]);
 
-  const videoSrc = mode === "mobile" ? "/video/hero/mobile.mp4" : "/video/hero/desktop.mp4";
+  const videoSrc = mode === "mobile" ? "/video/hero/mobile-hq.mp4" : "/video/hero/desktop.mp4";
   const posterSrc = mode === "mobile" ? "/video/hero/poster-mobile-optimized.webp" : "/video/hero/poster.webp";
 
   return (
@@ -69,7 +69,10 @@ export function HeroVideoBackground() {
           playsInline
           preload="metadata"
           poster={posterSrc}
-          onLoadedData={() => videoRef.current?.play().catch(() => {})}
+          onLoadedData={() => {
+            videoRef.current?.play().catch(() => {});
+            window.dispatchEvent(new Event("solar:hero-ready"));
+          }}
           aria-hidden="true"
         >
           {/* H.264 High bt709 Look C: decodificação 100% GPU (desktop 1920x1080 / mobile vertical 720x1280) */}

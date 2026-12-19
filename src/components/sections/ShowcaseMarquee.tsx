@@ -270,7 +270,7 @@ export function ShowcaseMarquee() {
     >
       <div
         ref={wrapperRef}
-        className="relative flex h-[100svh] min-h-[680px] w-full flex-col items-center justify-center overflow-hidden bg-[var(--bg-surface)] lg:h-[100lvh]"
+        className="relative flex h-[100dvh] min-h-[100dvh] w-full flex-col items-center justify-center overflow-hidden bg-[var(--bg-surface)] md:h-[100svh] md:min-h-[680px] lg:h-[100lvh]"
       >
         <div className="relative h-full w-full">
           <div
@@ -315,13 +315,13 @@ export function ShowcaseMarquee() {
                   aria-label={media.alt}
                   className="relative z-[1] h-full w-full object-cover"
                 />
-                {/* Gradiente preto limpo (mesma linguagem visual da Hero, sem véu colorido) */}
+                {/* Véu leve para preservar a imagem; sombra difusa local sob o letreiro */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 z-[2]"
                   style={{
                     background:
-                      "linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, transparent 28%, rgba(0, 0, 0, 0.24) 76%, rgba(0, 0, 0, 0.42) 100%)",
+                      "radial-gradient(78% 27% at 50% 45%, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.10) 56%, transparent 100%), linear-gradient(180deg, rgba(0, 0, 0, 0.07) 0%, transparent 24%, transparent 72%, rgba(0, 0, 0, 0.12) 100%)",
                   }}
                 />
               </>
