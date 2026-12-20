@@ -1,0 +1,5 @@
+06-qa/
+public/media/fotos/
+.next/
+node_modules/
+*.log

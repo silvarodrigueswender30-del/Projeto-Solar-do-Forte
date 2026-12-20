@@ -39,8 +39,13 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/favicon.svg" }],
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: [{ url: "/favicon-32x32.png", type: "image/png" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
     type: "website",
@@ -52,10 +57,11 @@ export const metadata: Metadata = {
       "Flats de 20 m² com cozinha equipada e piscina com hidro na Praia da Lagoinha, Ubatuba.",
     images: [
       {
-        url: "/video/hero/poster.webp",
-        width: 1920,
-        height: 1080,
-        alt: "Solar do Forte — Praia da Lagoinha, Ubatuba, SP",
+        url: "/og-solar-do-forte.jpg",
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: "Solar do Forte — Flats de 20 m² com cozinha equipada e piscina com hidromassagem na Praia da Lagoinha, Ubatuba, SP",
       },
     ],
   },
@@ -63,7 +69,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Solar do Forte Flats | Ubatuba - SP",
     description: "Flats de 20 m² com cozinha equipada e piscina com hidro na Praia da Lagoinha.",
-    images: ["/video/hero/poster.webp"],
+    images: ["/og-solar-do-forte.jpg"],
   },
 };
 

@@ -10,12 +10,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/galeria",
     "/localizacao",
     "/faq",
+    "/politica-de-privacidade",
+    "/termos-de-uso",
   ];
 
   return routes.map((route) => ({
     url: `${SITE_URL}${route}`,
-    lastModified: new Date("2026-12-12"),
+    lastModified: new Date("2026-12-20"),
     changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : route.startsWith("/acomodacoes/") ? 0.85 : 0.8,
+    priority: route === "" ? 1 : route === "/acomodacoes" || route === "/localizacao" ? 0.9 : 0.75,
   }));
 }
