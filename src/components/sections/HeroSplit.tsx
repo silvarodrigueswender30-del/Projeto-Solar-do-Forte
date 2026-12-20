@@ -19,8 +19,8 @@ import { RichTitle } from "../ui/RichTitle";
 const NAV_LINKS = [
   { href: "/#essencia", label: "Sobre o Solar" },
   { href: "/acomodacoes", label: "Flats e estrutura" },
-  { href: "/#showcase", label: "Piscina e jardim" },
-  { href: "/#depoimentos", label: "Avaliações" },
+  { href: "/lazer", label: "Piscina, lazer e cobertura" },
+  { href: "/#faq", label: "Avaliações e dúvidas" },
   { href: "/galeria", label: "Galeria" },
   { href: "/localizacao", label: "Localização na Lagoinha" },
   { href: "/faq", label: "Perguntas frequentes" },

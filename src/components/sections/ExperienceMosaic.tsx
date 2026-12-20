@@ -122,9 +122,12 @@ export function ExperienceMosaic() {
                       <div className="h-full w-full transition-transform duration-[800ms] ease-out group-hover:scale-[1.1]">
                         <MediaSlot
                           src={card.src}
+                          srcSet={card.srcSet}
+                          sizes="(max-width: 768px) 50vw, (max-width: 1240px) 33vw, 22vw"
                           alt={card.alt}
                           placeholderLabel={card.label}
                           tone={card.tone}
+                          focalPoint={card.focalPoint}
                         />
                       </div>
                       <div

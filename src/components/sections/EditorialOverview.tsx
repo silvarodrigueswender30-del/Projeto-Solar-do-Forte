@@ -192,6 +192,8 @@ export function EditorialOverview() {
             <div className="editorial-photo-parallax h-[106%] w-full -translate-y-[3%]">
               <MediaSlot
                 src={slot.src}
+                srcSet={slot.srcSet}
+                sizes="(max-width: 1023px) 92vw, 360px"
                 alt={slot.alt}
                 placeholderLabel={slot.placeholderLabel}
                 tone={slot.tone}

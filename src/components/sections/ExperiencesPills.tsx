@@ -22,7 +22,7 @@ const PILLARS = [
     id: "02",
     title: "Piscina com hidro",
     mediaId: "pill-casais",
-    href: "/acomodacoes",
+    href: "/lazer",
     details:
       "Após a praia, aproveite a piscina ao ar livre com hidromassagem cercada por área verde e terraço.",
   },
@@ -30,7 +30,7 @@ const PILLARS = [
     id: "03",
     title: "Jardim e terraço",
     mediaId: "pill-casamentos",
-    href: "/acomodacoes",
+    href: "/lazer",
     details:
       "Salão com mesa de bilhar e pingue-pongue, sala de TV, churrasqueira e lounge compartilhado.",
   },
@@ -38,9 +38,9 @@ const PILLARS = [
     id: "04",
     title: "Café na cobertura",
     mediaId: "pill-eco",
-    href: "/localizacao",
+    href: "/lazer",
     details:
-      "Localização tranquila na Rua dos Cravos, 139, a poucos minutos a pé da praia.",
+      "Terraço coberto no andar superior com vista aberta para o verde da Praia da Lagoinha.",
   },
 ];
 
@@ -116,9 +116,12 @@ export function ExperiencesPills() {
                     <span className="h-14 w-14 shrink-0 overflow-hidden rounded-full border border-[var(--border-light)]">
                       <MediaSlot
                         src={media.src}
+                        srcSet={media.srcSet}
+                        sizes="56px"
                         alt={media.alt}
                         placeholderLabel={media.placeholderLabel}
                         tone={media.tone}
+                        focalPoint={media.focalPoint}
                         hideLabel
                       />
                     </span>

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { RESORT_FACTS } from "../../config/facts.config";
+import { MEDIA_SLOTS } from "../../config/media.config";
 import { SubpageShell } from "../../components/layout/SubpageShell";
 import { ArrowUpRightIcon, MapPinIcon } from "../../components/ui/Icons";
+import { MediaSlot } from "../../components/ui/MediaSlot";
 
 export const metadata: Metadata = {
   title: "Localização na Praia da Lagoinha, Ubatuba",
@@ -10,6 +12,8 @@ export const metadata: Metadata = {
 };
 
 export default function LocalizacaoPage() {
+  const locMedia = MEDIA_SLOTS["localizacao-card"];
+
   return (
     <SubpageShell
       eyebrow="Litoral Norte de São Paulo"
@@ -55,11 +59,29 @@ export default function LocalizacaoPage() {
 
         <div
           data-surface="dark"
-          className="flex min-h-[360px] items-center justify-center rounded-[24px] bg-[var(--bg-dark)] p-8 text-center text-[var(--text-inverse)] lg:col-span-7"
+          className="relative flex min-h-[360px] items-end overflow-hidden rounded-[24px] bg-[var(--bg-dark)] p-8 text-[var(--text-inverse)] lg:col-span-7"
         >
-          <div className="max-w-md space-y-3">
-            <MapPinIcon size={36} className="mx-auto text-[var(--accent-on-dark)]" />
-            <h3 className="font-display text-2xl font-medium">Praia da Lagoinha · Ubatuba</h3>
+          <div className="absolute inset-0">
+            <MediaSlot
+              src={locMedia.src}
+              srcSet={locMedia.srcSet}
+              sizes="(max-width: 1023px) 100vw, 58vw"
+              alt={locMedia.alt}
+              placeholderLabel={locMedia.placeholderLabel}
+              tone={locMedia.tone}
+              focalPoint={locMedia.focalPoint}
+            />
+          </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/82 via-black/42 to-black/15"
+          />
+          <div className="relative z-10 max-w-md space-y-2">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-on-dark)]">
+              <MapPinIcon size={16} />
+              <span>Sul de Ubatuba</span>
+            </span>
+            <h3 className="font-display text-2xl font-medium sm:text-3xl">Praia da Lagoinha · Ubatuba</h3>
             <p className="text-base leading-relaxed text-[var(--text-inverse-muted)]">
               Consulte a rota até a Rua dos Cravos, 139 pelo acesso do Condomínio Samola.
             </p>

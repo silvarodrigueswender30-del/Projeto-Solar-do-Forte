@@ -20,7 +20,7 @@ export const RESORT_FACTS = {
 export const ACCOMMODATIONS_DATA = [
   {
     id: "flat",
-    href: "/galeria",
+    href: "/acomodacoes",
     categoria: "hotel",
     titulo: "Flat de 20 m²",
     metragem: "20 m²",
@@ -32,7 +32,7 @@ export const ACCOMMODATIONS_DATA = [
   },
   {
     id: "cozinha",
-    href: "/galeria",
+    href: "/acomodacoes",
     categoria: "hotel",
     titulo: "Cozinha completa",
     metragem: "Completa",
@@ -44,7 +44,7 @@ export const ACCOMMODATIONS_DATA = [
   },
   {
     id: "piscina",
-    href: "/galeria",
+    href: "/lazer",
     categoria: "experiencias",
     titulo: "Piscina com hidromassagem",
     metragem: "Área externa",
@@ -56,7 +56,7 @@ export const ACCOMMODATIONS_DATA = [
   },
   {
     id: "lazer",
-    href: "/galeria",
+    href: "/lazer",
     categoria: "experiencias",
     titulo: "Churrasqueira e jogos",
     metragem: "Convivência",

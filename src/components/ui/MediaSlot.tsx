@@ -40,8 +40,10 @@ export function MediaSlot({
         srcSet={srcSet}
         sizes={sizes}
         alt={alt}
+        width={1600}
+        height={900}
         loading={priority ? "eager" : "lazy"}
-        fetchPriority={priority ? "high" : "auto"}
+        fetchPriority={priority ? "high" : undefined}
         decoding={priority ? "sync" : "async"}
         style={{ objectPosition: focalPoint }}
         className={`h-full w-full object-cover ${className}`}

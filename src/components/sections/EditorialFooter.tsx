@@ -9,7 +9,7 @@ import { ArrowUpRightIcon, MapPinIcon, WhatsAppIcon } from "../ui/Icons";
 const FOOTER_NAV = [
   { href: "/acomodacoes", label: "Acomodações" },
   { href: "/acomodacoes", label: "Cozinha equipada" },
-  { href: "/acomodacoes", label: "Piscina e lazer" },
+  { href: "/lazer", label: "Piscina e lazer" },
   { href: "/galeria", label: "Galeria" },
   { href: "/localizacao", label: "Localização" },
   { href: "/faq", label: "Perguntas Frequentes" },

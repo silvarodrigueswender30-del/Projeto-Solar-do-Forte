@@ -54,6 +54,8 @@ export function CtaJourneyBanner() {
         <div className="absolute inset-0">
           <MediaSlot
             src={media.src}
+            srcSet={media.srcSet}
+            sizes="100vw"
             alt={media.alt}
             placeholderLabel={media.placeholderLabel}
             tone={media.tone}

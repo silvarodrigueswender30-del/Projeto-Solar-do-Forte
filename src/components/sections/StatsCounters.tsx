@@ -64,6 +64,8 @@ export function StatsCounters() {
           <div className="relative h-[440px] overflow-hidden rounded-t-[220px] rounded-b-[30px] bg-[var(--areia-clara)] sm:h-[540px] lg:h-[600px]">
             <MediaSlot
               src={media.src}
+              srcSet={media.srcSet}
+              sizes="(max-width: 1023px) 94vw, 50vw"
               alt={media.alt}
               placeholderLabel={media.placeholderLabel}
               tone={media.tone}
