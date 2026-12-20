@@ -53,7 +53,7 @@ export function HeroVideoBackground() {
     return () => observer.disconnect();
   }, [mode]);
 
-  const videoSrc = mode === "mobile" ? "/video/hero/mobile-hq.mp4" : "/video/hero/desktop.mp4";
+  const videoSrc = "/video/hero/desktop.mp4";
   const posterSrc = mode === "mobile" ? "/video/hero/poster-mobile-optimized.webp" : "/video/hero/poster.webp";
 
   return (
@@ -67,7 +67,7 @@ export function HeroVideoBackground() {
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           poster={posterSrc}
           onLoadedData={() => {
             videoRef.current?.play().catch(() => {});

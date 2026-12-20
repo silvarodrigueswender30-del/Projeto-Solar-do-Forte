@@ -81,13 +81,13 @@ export const MEDIA_SLOTS: Record<string, MediaSlotConfig> = {
     placeholderLabel: "Piscina iluminada à noite",
     tone: "1",
   },
-  // VÍDEO — mantido 100% intacto conforme instrução
+  // VÍDEO — Full HD 1080p também no mobile para evitar upscale em object-cover vertical
   "showcase-video": {
     id: "showcase-video",
     section: "Solar do Forte",
     kind: "video",
     src: "/media/showcase-desktop.mp4",
-    mobileSrc: "/media/showcase-mobile-hq.mp4",
+    mobileSrc: "/media/showcase-desktop.mp4",
     poster: "/media/showcase-poster.webp",
     aspectRatio: "16 / 9",
     alt: "Vista aérea da piscina e do prédio do Solar do Forte.",
