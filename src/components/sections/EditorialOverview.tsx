@@ -217,16 +217,16 @@ export function EditorialOverview() {
 
             {/* Selo de vidro translúcido na parte inferior da foto */}
             <div
-              className="editorial-photo-badge absolute inset-x-3.5 bottom-3.5 z-10 flex items-center gap-3 rounded-[14px] border border-[rgba(247,241,229,0.22)] bg-[rgba(27,26,74,0.78)] px-3.5 py-3 text-[var(--marfim)] backdrop-blur-md"
+              className="editorial-photo-badge absolute inset-x-3.5 bottom-3.5 z-10 flex items-center gap-3 rounded-[14px] border border-[rgba(215,180,115,0.32)] bg-[rgba(24,63,62,0.88)] px-3.5 py-3 text-[var(--marfim)] shadow-[0_10px_28px_rgba(16,44,43,0.36)] backdrop-blur-md"
             >
               <span
                 aria-hidden="true"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--btn-circulo-borda-escuro)] bg-[var(--btn-circulo-escuro)] text-[var(--verde-mar)]"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[rgba(215,180,115,0.35)] bg-[rgba(16,44,43,0.65)] text-[var(--dourado-areia)]"
               >
                 <MapPinIcon size={16} />
               </span>
               <div className="min-w-0">
-                <span className="block text-[11px] font-medium tracking-[0.06em] uppercase text-[var(--texto-sobre-escuro-suave)]">
+                <span className="block text-[11px] font-semibold tracking-[0.08em] uppercase text-[var(--dourado-areia)]">
                   Flats 20 m² · Ubatuba
                 </span>
                 <span className="mt-0.5 flex items-center gap-2 text-sm font-medium text-[var(--marfim)]">
