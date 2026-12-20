@@ -184,7 +184,7 @@ export function InternalHeader({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackConversionEvent("whatsapp_click", `header_${currentPath}`)}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--ita-color-bg-fill-primary)] px-5 py-2.5 text-sm font-medium text-[var(--ita-color-text-on-primary)] transition hover:bg-[var(--ita-color-bg-fill-primary-hover)]"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--solar-color-bg-fill-primary)] px-5 py-2.5 text-sm font-medium text-[var(--solar-color-text-on-primary)] transition hover:bg-[var(--solar-color-bg-fill-primary-hover)]"
             >
               <span>Falar no WhatsApp</span>
               <ArrowUpRightIcon size={16} />
@@ -212,7 +212,7 @@ export function InternalHeader({
           role="dialog"
           aria-modal="true"
           aria-label="Menu de navegação"
-          className="fixed inset-0 z-[888] flex justify-end bg-[var(--ita-color-bg-overlay)] backdrop-blur-[15px]"
+          className="fixed inset-0 z-[888] flex justify-end bg-[var(--solar-color-bg-overlay)] backdrop-blur-[15px]"
           onClick={() => setMenuOpen(false)}
         >
           <div

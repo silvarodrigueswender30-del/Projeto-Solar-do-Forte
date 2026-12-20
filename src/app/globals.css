@@ -6,19 +6,19 @@
   --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
 
   /* Camada 3: Tokens semanticos expostos no Tailwind v4 */
-  --color-bg: var(--ita-color-bg);
-  --color-bg-surface: var(--ita-color-bg-surface);
-  --color-bg-surface-secondary: var(--ita-color-bg-surface-secondary);
-  --color-bg-surface-recessed: var(--ita-color-bg-surface-recessed);
-  --color-bg-inverse: var(--ita-color-bg-inverse);
-  --color-bg-inverse-elevated: var(--ita-color-bg-inverse-elevated);
-  --color-bg-fill-primary: var(--ita-color-bg-fill-primary);
-  --color-bg-fill-accent: var(--ita-color-bg-fill-accent);
-  --color-text-primary: var(--ita-color-text-primary);
-  --color-text-secondary: var(--ita-color-text-secondary);
-  --color-text-inverse: var(--ita-color-text-inverse);
-  --color-border-primary: var(--ita-color-border-primary);
-  --color-focus: var(--ita-color-focus);
+  --color-bg: var(--solar-color-bg);
+  --color-bg-surface: var(--solar-color-bg-surface);
+  --color-bg-surface-secondary: var(--solar-color-bg-surface-secondary);
+  --color-bg-surface-recessed: var(--solar-color-bg-surface-recessed);
+  --color-bg-inverse: var(--solar-color-bg-inverse);
+  --color-bg-inverse-elevated: var(--solar-color-bg-inverse-elevated);
+  --color-bg-fill-primary: var(--solar-color-bg-fill-primary);
+  --color-bg-fill-accent: var(--solar-color-bg-fill-accent);
+  --color-text-primary: var(--solar-color-text-primary);
+  --color-text-secondary: var(--solar-color-text-secondary);
+  --color-text-inverse: var(--solar-color-text-inverse);
+  --color-border-primary: var(--solar-color-border-primary);
+  --color-focus: var(--solar-color-focus);
 }
 
 html {

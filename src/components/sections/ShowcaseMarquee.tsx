@@ -345,7 +345,7 @@ export function ShowcaseMarquee() {
                     {MARQUEE_PHRASES.map((phrase, idx) => (
                       <span
                         key={`${dup}-${idx}`}
-                        className="inline-flex items-center font-display text-[36px] font-bold tracking-[-0.02em] whitespace-nowrap text-[var(--ita-color-text-inverse)] drop-shadow-[0_2px_14px_var(--ita-color-bg-overlay)] md:text-[56px]"
+                        className="inline-flex items-center font-display text-[36px] font-bold tracking-[-0.02em] whitespace-nowrap text-[var(--solar-color-text-inverse)] drop-shadow-[0_2px_14px_var(--solar-color-bg-overlay)] md:text-[56px]"
                       >
                         <span className="mx-4">{phrase}</span>
                         <span

@@ -200,7 +200,7 @@ export function HeroSplit() {
           role="dialog"
           aria-modal="true"
           aria-label="Menu de navegação"
-          className="fixed inset-0 z-[888] flex justify-end bg-[var(--ita-color-bg-overlay)] backdrop-blur-[15px]"
+          className="fixed inset-0 z-[888] flex justify-end bg-[var(--solar-color-bg-overlay)] backdrop-blur-[15px]"
           onClick={() => setMenuOpen(false)}
         >
           <div

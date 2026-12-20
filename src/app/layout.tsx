@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { RESORT_FACTS } from "../config/facts.config";
 import { MotionProvider } from "../components/providers/MotionProvider";
 import { ReviewBanner } from "../components/ui/ReviewBanner";
+import { CookieConsentBanner } from "../components/ui/CookieConsentBanner";
 import { FloatingWhatsApp } from "../components/ui/FloatingWhatsApp";
 import "./globals.css";
 
@@ -66,7 +67,7 @@ export const metadata: Metadata = {
   },
 };
 
-const THEME_INIT_SCRIPT = `(function(){try{var q=new URLSearchParams(location.search);var p=q.get('tema');var t=(p==='1'||p==='2'||p==='3')?p:(sessionStorage.getItem('ita_tema_v2')||'2');if(p==='1'||p==='2'||p==='3')sessionStorage.setItem('ita_tema_v2',t);document.documentElement.setAttribute('data-theme',t);if(q.get('revisao')==='1')document.documentElement.setAttribute('data-revisao','1');}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var q=new URLSearchParams(location.search);var p=q.get('tema');var t=(p==='1'||p==='2'||p==='3')?p:(sessionStorage.getItem('solar_tema_v1')||'2');if(p==='1'||p==='2'||p==='3')sessionStorage.setItem('solar_tema_v1',t);document.documentElement.setAttribute('data-theme',t);if(q.get('revisao')==='1')document.documentElement.setAttribute('data-revisao','1');}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -90,6 +91,7 @@ export default function RootLayout({
         </a>
         <ReviewBanner />
         <MotionProvider>{children}</MotionProvider>
+        <CookieConsentBanner />
         <FloatingWhatsApp />
       </body>
     </html>

@@ -140,7 +140,7 @@ export function EditorialOverview() {
       <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-y-10 lg:min-h-[max(640px,calc(100svh-160px))] lg:grid-cols-12 lg:grid-rows-[auto_1fr_auto] lg:gap-x-8 lg:gap-y-0">
         {/* 1. Canto superior esquerdo: rótulo em 2 partes com divisória vertical fina (F02, F05) */}
         <div className="lg:col-span-4 lg:col-start-1 lg:row-start-1">
-          <p className="inline-flex items-center text-[13px] leading-snug font-medium tracking-[0.01em] text-[var(--ita-color-text-tertiary)]">
+          <p className="inline-flex items-center text-[13px] leading-snug font-medium tracking-[0.01em] text-[var(--solar-color-text-tertiary)]">
             <span>Solar do Forte</span>
             <span
               aria-hidden="true"
@@ -243,7 +243,7 @@ export function EditorialOverview() {
 
         {/* 4. Base da coluna direita (colunas 7 a 12): credibilidade + endereço */}
         <div className="lg:col-span-6 lg:col-start-7 lg:row-start-3 lg:self-end lg:pt-12">
-          <div className="flex flex-wrap items-baseline justify-between gap-4 border-t border-[var(--border-light)] pt-5 text-[13px] leading-snug text-[var(--ita-color-text-tertiary)]">
+          <div className="flex flex-wrap items-baseline justify-between gap-4 border-t border-[var(--border-light)] pt-5 text-[13px] leading-snug text-[var(--solar-color-text-tertiary)]">
             <p className="max-w-[56ch]">
             Nota 4,7 no Google · Condomínio Samola, Rua dos Cravos, 139
             </p>

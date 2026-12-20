@@ -38,7 +38,7 @@ export function BookingModal({ open, onClose, sourceSection = "modal" }: Booking
       role="dialog"
       aria-modal="true"
       aria-labelledby="booking-modal-title"
-      className="fixed inset-0 z-[900] flex items-end justify-center bg-[var(--ita-color-bg-overlay)] p-4 backdrop-blur-[15px] sm:items-center"
+      className="fixed inset-0 z-[900] flex items-end justify-center bg-[var(--solar-color-bg-overlay)] p-4 backdrop-blur-[15px] sm:items-center"
       onClick={onClose}
     >
       <div

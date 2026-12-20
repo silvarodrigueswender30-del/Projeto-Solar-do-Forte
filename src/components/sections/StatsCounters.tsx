@@ -1,35 +1,123 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { RESORT_FACTS } from "../../config/facts.config";
 import { MEDIA_SLOTS } from "../../config/media.config";
-import { buildWhatsAppUrl, trackConversionEvent } from "../../config/booking.config";
-import { ArrowUpRightIcon, WhatsAppIcon } from "../ui/Icons";
 import { MediaSlot } from "../ui/MediaSlot";
 
-const STATS = [
+interface AnimatedStatProps {
+  id: "rating" | "area" | "capacity";
+  started: boolean;
+  reducedMotion: boolean;
+}
+
+function formatNumber(id: AnimatedStatProps["id"], progress: number): string {
+  if (id === "rating") {
+    const val = 4.7 * progress;
+    return val.toFixed(1).replace(".", ",");
+  }
+  if (id === "area") {
+    const val = Math.round(20 * progress);
+    return `${val} m²`;
+  }
+  const minVal = Math.max(1, Math.round(2 * progress));
+  const maxVal = Math.max(minVal, Math.round(4 * progress));
+  return `${minVal} a ${maxVal} pessoas`;
+}
+
+function AnimatedStatValue({ id, started, reducedMotion }: AnimatedStatProps) {
+  const finalText =
+    id === "rating"
+      ? RESORT_FACTS.googleNota
+      : id === "area"
+      ? "20 m²"
+      : "2 a 4 pessoas";
+
+  const [display, setDisplay] = useState(finalText);
+
+  useEffect(() => {
+    if (!started) return;
+    if (reducedMotion) {
+      setDisplay(finalText);
+      return;
+    }
+
+    let frameId = 0;
+    const duration = id === "rating" ? 1150 : id === "area" ? 1050 : 950;
+    const startTime = performance.now();
+
+    const step = (now: number) => {
+      const raw = Math.min(1, (now - startTime) / duration);
+      // easeOutCubic para desaceleração suave de cronômetro
+      const eased = 1 - Math.pow(1 - raw, 3);
+      if (raw >= 1) {
+        setDisplay(finalText);
+        return;
+      }
+      setDisplay(formatNumber(id, eased));
+      frameId = window.requestAnimationFrame(step);
+    };
+
+    setDisplay(formatNumber(id, 0));
+    frameId = window.requestAnimationFrame(step);
+
+    return () => {
+      if (frameId) window.cancelAnimationFrame(frameId);
+    };
+  }, [id, started, reducedMotion, finalText]);
+
+  return (
+    <span className="counter-num font-display text-[40px] leading-none font-medium tracking-[-0.03em] text-[var(--indigo-noturno)] tabular-nums sm:text-[48px]">
+      {display}
+    </span>
+  );
+}
+
+const STATS: ReadonlyArray<{ id: "rating" | "area" | "capacity"; label: string }> = [
   {
     id: "rating",
-    value: RESORT_FACTS.googleNota,
     label: `Nota média no Google Maps, com ${RESORT_FACTS.googleAvaliacoesFormatado} avaliações.`,
   },
   {
     id: "area",
-    value: "20 m²",
     label: "Flats com cozinha equipada, ar-condicionado e sacada.",
   },
   {
     id: "capacity",
-    value: "2 a 4 pessoas",
     label: "Capacidade por flat, com cama de casal e cama de solteiro.",
   },
 ];
 
 export function StatsCounters() {
   const media = MEDIA_SLOTS["stats-arch"];
+  const sectionRef = useRef<HTMLElement>(null);
+  const [started, setStarted] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(mq.matches);
+
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setStarted(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
+      ref={sectionRef}
       aria-label="Dados do Solar do Forte"
       className="bg-[var(--bg-claro)] px-4 py-16 text-[var(--indigo-noturno)] sm:px-6 lg:py-24"
     >
@@ -46,11 +134,11 @@ export function StatsCounters() {
                 className="grid grid-cols-1 gap-3 py-7 sm:grid-cols-12 sm:items-center sm:gap-6"
               >
                 <div className="sm:col-span-5">
-                  <span
-                    className="counter-num font-display text-[40px] leading-none font-medium tracking-[-0.03em] text-[var(--indigo-noturno)] tabular-nums sm:text-[48px]"
-                  >
-                    {st.value}
-                  </span>
+                  <AnimatedStatValue
+                    id={st.id}
+                    started={started}
+                    reducedMotion={reducedMotion}
+                  />
                 </div>
                 <p className="text-sm leading-relaxed text-[var(--texto-sobre-claro-suave)] sm:col-span-7">
                   {st.label}
@@ -71,41 +159,6 @@ export function StatsCounters() {
               tone={media.tone}
               focalPoint={media.focalPoint}
             />
-
-            <div className="absolute top-6 right-6 z-10">
-              <a
-                href={buildWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-wa-source="counters"
-                onClick={() => trackConversionEvent("whatsapp_click", "stats_counters")}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--marfim)] px-4 py-2 text-sm font-medium text-[var(--indigo-noturno)] shadow-md transition hover:bg-[var(--areia-clara)]"
-              >
-                <WhatsAppIcon size={17} className="text-[var(--verde-palmeira)]" />
-                <span>{RESORT_FACTS.telefoneExibicao}</span>
-              </a>
-            </div>
-
-            <div className="absolute right-5 bottom-5 left-5 z-10 flex items-center justify-between gap-4 rounded-[20px] border border-[var(--linha-sutil)] bg-[var(--marfim)] p-4 shadow-sm sm:left-auto sm:min-w-[300px]">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--verde-palmeira)]">
-                  Atendimento Direto
-                </p>
-                <p className="mt-0.5 text-sm font-medium text-[var(--indigo-noturno)]">
-                  Fale com a central de reservas
-                </p>
-              </div>
-              <a
-                href={buildWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Abrir conversa no WhatsApp"
-                onClick={() => trackConversionEvent("whatsapp_click", "stats_card")}
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--ambar-solar)] text-[var(--indigo-noturno)] shadow-[0_8px_24px_rgba(212,144,42,0.30)] transition hover:bg-[var(--dourado-areia)]"
-              >
-                <ArrowUpRightIcon size={18} />
-              </a>
-            </div>
           </div>
         </div>
       </div>

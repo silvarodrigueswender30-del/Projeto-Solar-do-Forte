@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    DESIGN TOKENS OFICIAIS — POUSADA SOLAR DO FORTE (UBATUBA / SP)
    Paleta oficial extraída da logo da marca + semântica de luxo editorial.
    ========================================================================== */
@@ -42,38 +42,38 @@
   --btn-circulo-borda-escuro: rgba(247, 241, 229, 0.30);
 
   /* === CAMADA SEMÂNTICA COMPATÍVEL COM COMPONENTES EXISTENTES === */
-  --ita-color-bg: var(--bg-claro);
-  --ita-color-bg-surface: var(--areia-clara);
-  --ita-color-bg-surface-secondary: var(--areia-clara);
-  --ita-color-bg-surface-recessed: var(--areia-clara);
-  --ita-color-bg-inverse: var(--bg-escuro);
-  --ita-color-bg-inverse-elevated: var(--verde-mar-elevado);
-  --ita-color-bg-overlay: rgba(24, 63, 62, 0.74);
-  --ita-color-bg-glass: rgba(247, 241, 229, 0.92);
-  --ita-color-bg-fill-primary: var(--cta);
-  --ita-color-bg-fill-primary-hover: var(--cta-hover);
-  --ita-color-bg-fill-accent: var(--indigo-noturno);
-  --ita-color-bg-fill-accent-on-inverse: var(--dourado-areia);
-  --ita-color-bg-fill-subtle: var(--areia-clara);
-  --ita-color-text-primary: var(--texto-sobre-claro);
-  --ita-color-text-secondary: var(--texto-sobre-claro-suave);
-  --ita-color-text-tertiary: var(--texto-sobre-claro-suave);
-  --ita-color-text-inverse: var(--texto-sobre-escuro);
-  --ita-color-text-inverse-secondary: var(--texto-sobre-escuro-suave);
-  --ita-color-text-on-primary: var(--indigo-noturno);
-  --ita-color-text-on-accent: var(--marfim);
-  --ita-color-border-primary: var(--dourado-areia);
-  --ita-color-border-secondary: var(--linha-sutil);
-  --ita-color-border-tertiary: var(--linha-sutil);
-  --ita-color-border-inverse: var(--borda-card-escuro);
-  --ita-color-icon-primary: var(--indigo-noturno);
-  --ita-color-icon-secondary: var(--texto-sobre-claro-suave);
-  --ita-color-icon-inverse: var(--dourado-areia);
-  --ita-color-focus: var(--dourado-areia);
-  --ita-color-focus-inverse: var(--dourado-areia);
-  --ita-color-status-success: var(--verde-palmeira);
-  --ita-color-status-warning: var(--ambar-solar);
-  --ita-color-status-error: #85413C;
+  --solar-color-bg: var(--bg-claro);
+  --solar-color-bg-surface: var(--areia-clara);
+  --solar-color-bg-surface-secondary: var(--areia-clara);
+  --solar-color-bg-surface-recessed: var(--areia-clara);
+  --solar-color-bg-inverse: var(--bg-escuro);
+  --solar-color-bg-inverse-elevated: var(--verde-mar-elevado);
+  --solar-color-bg-overlay: rgba(24, 63, 62, 0.74);
+  --solar-color-bg-glass: rgba(247, 241, 229, 0.92);
+  --solar-color-bg-fill-primary: var(--cta);
+  --solar-color-bg-fill-primary-hover: var(--cta-hover);
+  --solar-color-bg-fill-accent: var(--indigo-noturno);
+  --solar-color-bg-fill-accent-on-inverse: var(--dourado-areia);
+  --solar-color-bg-fill-subtle: var(--areia-clara);
+  --solar-color-text-primary: var(--texto-sobre-claro);
+  --solar-color-text-secondary: var(--texto-sobre-claro-suave);
+  --solar-color-text-tertiary: var(--texto-sobre-claro-suave);
+  --solar-color-text-inverse: var(--texto-sobre-escuro);
+  --solar-color-text-inverse-secondary: var(--texto-sobre-escuro-suave);
+  --solar-color-text-on-primary: var(--indigo-noturno);
+  --solar-color-text-on-accent: var(--marfim);
+  --solar-color-border-primary: var(--dourado-areia);
+  --solar-color-border-secondary: var(--linha-sutil);
+  --solar-color-border-tertiary: var(--linha-sutil);
+  --solar-color-border-inverse: var(--borda-card-escuro);
+  --solar-color-icon-primary: var(--indigo-noturno);
+  --solar-color-icon-secondary: var(--texto-sobre-claro-suave);
+  --solar-color-icon-inverse: var(--dourado-areia);
+  --solar-color-focus: var(--dourado-areia);
+  --solar-color-focus-inverse: var(--dourado-areia);
+  --solar-color-status-success: var(--verde-palmeira);
+  --solar-color-status-warning: var(--ambar-solar);
+  --solar-color-status-error: #85413C;
 
   /* Hero vidro e acentos (escuro quente em canais RGB, sem preto puro) */
   --hero-scrim: 20 14 10;
