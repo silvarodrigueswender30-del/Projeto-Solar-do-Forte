@@ -297,9 +297,10 @@ html[data-revisao="1"] .data-pendente {
 }
 
 /* =========================================================
- * HERO — OVERLAY PRETO NEUTRO DIRECIONAL + BOTÕES OFICIAIS
+ * HERO — SCRIM QUENTE LOCALIZADO (SEM PRETO PURO / SEM AZUL)
  * ========================================================= */
 .solar-hero-root {
+  --hero-scrim: 20 14 10;
   position: relative;
   isolation: isolate;
 }
@@ -311,17 +312,30 @@ html[data-revisao="1"] .data-pendente {
   z-index: 2;
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(0,0,0,.54) 0%, rgba(0,0,0,.38) 34%, rgba(0,0,0,.18) 68%, transparent 100%),
-    linear-gradient(180deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,.20) 26%, transparent 58%),
-    linear-gradient(0deg, rgba(0,0,0,.56) 0%, rgba(0,0,0,.34) 28%, rgba(0,0,0,.12) 58%, transparent 100%);
+    /* (a) Atrás do H1 (~5% a ~58% x, ~32% a ~50% y) */
+    radial-gradient(ellipse 42% 30% at 27% 41%, rgb(var(--hero-scrim) / 0.56) 0%, rgb(var(--hero-scrim) / 0.34) 55%, rgb(var(--hero-scrim) / 0.04) 80%, rgb(var(--hero-scrim) / 0) 100%),
+    /* (b) Atrás do subtítulo e botão WhatsApp */
+    radial-gradient(ellipse 36% 17% at 42% 86%, rgb(var(--hero-scrim) / 0.64) 0%, rgb(var(--hero-scrim) / 0.44) 58%, rgb(var(--hero-scrim) / 0.06) 84%, rgb(var(--hero-scrim) / 0) 100%),
+    /* (c) Atrás do logo no canto superior esquerdo */
+    radial-gradient(ellipse 24% 15% at 9% 9%, rgb(var(--hero-scrim) / 0.36) 0%, rgb(var(--hero-scrim) / 0.16) 58%, rgb(var(--hero-scrim) / 0) 100%);
 }
+
+.solar-hero-root::after {
+  content: none;
+}
+
 @media (max-width: 768px) {
   .solar-hero-root::before {
     background:
-      linear-gradient(180deg, rgba(0,0,0,.46) 0%, transparent 28%),
-      linear-gradient(0deg, rgba(0,0,0,.74) 0%, rgba(0,0,0,.54) 34%, rgba(0,0,0,.26) 68%, transparent 100%);
+      /* Logo superior esquerdo (topo e centro livres) */
+      radial-gradient(ellipse 38% 13% at 20% 7%, rgb(var(--hero-scrim) / 0.36) 0%, rgb(var(--hero-scrim) / 0.15) 58%, rgb(var(--hero-scrim) / 0) 100%),
+      /* Bloco do H1 */
+      radial-gradient(ellipse 68% 22% at 38% 36%, rgb(var(--hero-scrim) / 0.58) 0%, rgb(var(--hero-scrim) / 0.38) 58%, rgb(var(--hero-scrim) / 0) 100%),
+      /* Subtítulo e botões da base (alfa máx. 0.50 atrás dos botões) */
+      radial-gradient(ellipse 74% 24% at 46% 66%, rgb(var(--hero-scrim) / 0.50) 0%, rgb(var(--hero-scrim) / 0.30) 58%, rgb(var(--hero-scrim) / 0) 100%);
   }
 }
+
 .solar-hero-root > *:not(.solar-hero-bg) {
   position: relative;
   z-index: 3;
@@ -330,7 +344,7 @@ html[data-revisao="1"] .data-pendente {
 .hero-logo {
   height: 96px;
   width: auto;
-  filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.60));
+  filter: drop-shadow(0 2px 14px rgb(var(--hero-scrim) / 0.56));
 }
 @media (max-width: 768px) {
   .hero-logo {
@@ -342,8 +356,8 @@ html[data-revisao="1"] .data-pendente {
   font-size: clamp(16px, 1.2vw, 18px);
   line-height: 1.5;
   max-width: 46ch;
-  color: rgba(255, 255, 255, 0.94);
-  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.50);
+  color: rgba(255, 255, 255, 0.96);
+  text-shadow: 0 1px 14px rgb(var(--hero-scrim) / 0.52);
 }
 
 .hero-btn-glass {
@@ -393,19 +407,25 @@ html[data-revisao="1"] .data-pendente {
   background: var(--areia-clara);
 }
 
-/* H1 editorial, responsivo e sem recorte de ascendentes/descendentes */
+/* H1 editorial em 2 linhas no desktop (>768px) com folga para descendentes */
 .hero-h1-left {
-  max-width: 16ch;
   margin: 0;
   text-align: left;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(2.3rem, 5.2vw + .5rem, 5.4rem);
-  line-height: 1.04;
+  font-size: clamp(2.25rem, 4.72vw, 5.4rem);
+  line-height: 1.08;
   letter-spacing: -.02em;
-  text-wrap: balance;
   color: #fff;
-  text-shadow: 0 2px 24px rgba(0, 0, 0, .45);
+  text-shadow: 0 2px 24px rgb(var(--hero-scrim) / .45);
+}
+
+.hero-h1-line {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  padding-bottom: .12em;
+  margin-bottom: -.12em;
 }
 
 /* Palavra em destaque nos títulos (sem itálico, sem sublinhado, sem negrito extra) */
@@ -423,7 +443,16 @@ html[data-revisao="1"] .data-pendente {
 @media (max-width: 768px) {
   .solar-hero-root > .mx-auto { justify-content: flex-start; }
   .hero-title-wrap { margin-top: auto; padding-top: 1.5rem; padding-bottom: .75rem; }
-  .hero-h1-left { font-size: clamp(2.3rem, 5.2vw + .5rem, 5.4rem); }
+  .hero-h1-left {
+    font-size: clamp(2.125rem, 9vw, 3.1rem);
+    text-wrap: balance;
+  }
+  .hero-h1-line {
+    white-space: normal;
+    overflow: visible;
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
   .hero-reserva-eyebrow { display: none; }
   .hero-title-wrap { order: 2; }
   .hero-bottom-wrap { order: 3; }
@@ -439,7 +468,7 @@ html[data-revisao="1"] .data-pendente {
   inset: 0;
   z-index: 0;
   overflow: hidden;
-  background: var(--hero-scrim) url("/video/hero/poster-mobile-optimized.webp") 50% 48% / cover no-repeat;
+  background: rgb(var(--hero-scrim)) url("/video/hero/poster-mobile-optimized.webp") 50% 48% / cover no-repeat;
 }
 
 .solar-hero-video {

@@ -75,9 +75,9 @@
   --ita-color-status-warning: var(--ambar-solar);
   --ita-color-status-error: #85413C;
 
-  /* Hero vidro e acentos */
-  --hero-scrim: #000000;
-  --hero-scrim-soft: rgba(0, 0, 0, 0.45);
+  /* Hero vidro e acentos (escuro quente em canais RGB, sem preto puro) */
+  --hero-scrim: 20 14 10;
+  --hero-scrim-soft: rgb(var(--hero-scrim) / 0.45);
   --hero-glass: rgba(255, 255, 255, 0.14);
   --hero-glass-border: rgba(255, 255, 255, 0.34);
   --hero-glow: var(--dourado-areia);

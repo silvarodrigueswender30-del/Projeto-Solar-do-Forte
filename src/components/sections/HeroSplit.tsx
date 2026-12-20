@@ -26,8 +26,11 @@ const NAV_LINKS = [
   { href: "/faq", label: "Perguntas frequentes" },
 ];
 
-// Título emocional com a localização como prova secundária
-const HERO_H1 = "Hospitalidade de família, em *Ubatuba*.";
+// Título emocional em 2 linhas no desktop com a localização em destaque
+const HERO_H1_LINES = [
+  "Hospitalidade de família,",
+  "em *Ubatuba*.",
+] as const;
 
 export function HeroSplit() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -46,7 +49,7 @@ export function HeroSplit() {
     <section
       id="topo"
       data-surface="dark"
-      className="relative overflow-hidden bg-[var(--hero-scrim)] text-[var(--text-inverse)]"
+      className="relative overflow-hidden bg-[rgb(var(--hero-scrim))] text-[var(--text-inverse)]"
       aria-label="Apresentação"
     >
       <div className="solar-hero-root relative min-h-[max(640px,min(100svh,900px))] w-full overflow-hidden">
@@ -124,9 +127,21 @@ export function HeroSplit() {
             </div>
           </header>
 
-          {/* H1 alinhado à esquerda (colunas 1-6, ~31%-53% altura desktop, ~40% mobile) */}
-          <div className="hero-title-wrap my-auto pt-2 pb-8 md:pt-4 md:pb-12 lg:my-0 lg:p-0 lg:absolute lg:top-[31%] lg:left-16 lg:w-auto lg:max-w-[56%]">
-            <h1 className="hero-h1-left"><RichTitle text={HERO_H1} /></h1>
+          {/* H1 alinhado à esquerda com a margem do logo (~26% a ~60% da altura da hero) */}
+          <div className="hero-title-wrap my-auto pt-2 pb-8 md:pt-4 md:pb-12 lg:my-0 lg:p-0 lg:absolute lg:top-[32%] lg:left-16 lg:w-auto lg:max-w-none">
+            <h1 className="hero-h1-left">
+              {HERO_H1_LINES.map((line, i) => (
+                <span key={line} className="hero-h1-line">
+                  <span
+                    className="hero-line"
+                    style={{ ["--line-delay" as string]: `${140 + i * 90}ms` }}
+                  >
+                    <RichTitle text={line} />
+                    {i === 0 ? " " : null}
+                  </span>
+                </span>
+              ))}
+            </h1>
           </div>
 
           {/* Sinalização da reserva direta também visível no mobile */}

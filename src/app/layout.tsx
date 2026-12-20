@@ -81,7 +81,7 @@ export default function RootLayout({
       className={`${plusJakarta.variable} ${inter.variable}`}
     >
       <head>
-        <link rel="preload" as="image" href="/video/hero/poster-mobile-optimized.webp" media="(max-width: 768px)" fetchPriority="high" />
+        <link rel="preload" as="image" href="/video/hero/poster-mobile-optimized.webp" media="(max-width: 768px)" />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)] antialiased">
