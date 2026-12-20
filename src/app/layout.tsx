@@ -57,7 +57,7 @@ export const metadata: Metadata = {
       "Flats de 20 m² com cozinha equipada e piscina com hidro na Praia da Lagoinha, Ubatuba.",
     images: [
       {
-        url: "/og-solar-do-forte.jpg",
+        url: "/og-solar-do-forte.jpg?v=2",
         width: 1200,
         height: 630,
         type: "image/jpeg",
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Solar do Forte Flats | Ubatuba - SP",
     description: "Flats de 20 m² com cozinha equipada e piscina com hidro na Praia da Lagoinha.",
-    images: ["/og-solar-do-forte.jpg"],
+    images: ["/og-solar-do-forte.jpg?v=2"],
   },
 };
 
