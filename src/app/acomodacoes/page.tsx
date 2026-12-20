@@ -1,116 +1,282 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ACCOMMODATIONS_DATA, RESORT_FACTS } from "../../config/facts.config";
-import { FLAT_DETAIL_CARDS, MEDIA_SLOTS } from "../../config/media.config";
+import { RESORT_FACTS } from "../../config/facts.config";
 import { SubpageShell } from "../../components/layout/SubpageShell";
-import { ArrowUpRightIcon } from "../../components/ui/Icons";
-import { MediaSlot } from "../../components/ui/MediaSlot";
+import { InlineBookingPanel } from "../../components/ui/InlineBookingPanel";
+import { PhotoCarousel, type CarouselPhoto } from "../../components/ui/PhotoCarousel";
 
 export const metadata: Metadata = {
-  title: "Flats com cozinha equipada em Ubatuba",
+  title: "Flats de 20 m² com cozinha equipada em Ubatuba | Solar do Forte",
   description:
-    "Conheça os flats de 20 m² do Solar do Forte, com cozinha equipada, piscina com hidro e área de lazer na Praia da Lagoinha.",
+    "Conheça os flats de 20 m² do Solar do Forte na Praia da Lagoinha, Ubatuba. Acomodações para 2 a 4 pessoas com cama de casal e solteiro, cozinha equipada, ar-condicionado e sacada.",
   alternates: { canonical: "/acomodacoes" },
+  openGraph: {
+    title: "Flats de 20 m² com cozinha equipada na Lagoinha | Solar do Forte",
+    description:
+      "Flats para 2 a 4 pessoas com cozinha completa, ar-condicionado, sacada, Wi-Fi e piscina com hidromassagem em Ubatuba.",
+    url: "/acomodacoes",
+    type: "website",
+  },
 };
 
-export default function AcomodacoesPage() {
-  const suites = ACCOMMODATIONS_DATA;
+const FLAT_CAROUSEL_PHOTOS: readonly CarouselPhoto[] = [
+  {
+    id: "flat-sacada",
+    tag: "Dormitório e vista",
+    title: "Quarto climatizado com sacada aberta para a Lagoinha",
+    caption: "Cama de casal, ar-condicionado split, iluminação natural e acesso à varanda.",
+    src: "/media/fotos-site/flat-quarto-sacada-vista-mar.webp",
+    srcSet:
+      "/media/fotos-site/flat-quarto-sacada-vista-mar-800.webp 800w, /media/fotos-site/flat-quarto-sacada-vista-mar.webp 1600w",
+    alt: "Dormitório do flat com cama de casal, ar-condicionado e sacada aberta com vista para a Praia da Lagoinha.",
+    focalPoint: "56% 52%",
+    tone: "2",
+  },
+  {
+    id: "flat-dia",
+    tag: "Luz natural",
+    title: "Dormitório para 2 a 4 pessoas durante o dia",
+    caption: "Configuração prática com cama de casal e cama de solteiro no mesmo ambiente.",
+    src: "/media/fotos-site/card-quarto-dia.webp",
+    srcSet:
+      "/media/fotos-site/card-quarto-dia-720.webp 720w, /media/fotos-site/card-quarto-dia.webp 1080w",
+    alt: "Dormitório do flat de 20 m² iluminado pela luz natural com cama de casal e cama de solteiro.",
+    focalPoint: "50% 50%",
+    tone: "2",
+  },
+  {
+    id: "flat-noite",
+    tag: "Clima de descanso",
+    title: "Iluminação aconchegante ao anoitecer",
+    caption: "Ambiente tranquilo e climatizado para descansar depois de um dia nas praias do sul de Ubatuba.",
+    src: "/media/fotos-site/card-quarto-noite.webp",
+    srcSet:
+      "/media/fotos-site/card-quarto-noite-720.webp 720w, /media/fotos-site/card-quarto-noite.webp 1080w",
+    alt: "Dormitório do flat iluminado à noite com clima acolhedor.",
+    focalPoint: "50% 50%",
+    tone: "3",
+  },
+  {
+    id: "flat-cozinha",
+    tag: "Autonomia completa",
+    title: "Cozinha equipada dentro do flat",
+    caption: "Fogão com forno, geladeira, cafeteira, pia, armários e mesa com cadeiras.",
+    src: "/media/fotos-site/flat-cozinha-equipada.webp",
+    srcSet:
+      "/media/fotos-site/flat-cozinha-equipada-800.webp 800w, /media/fotos-site/flat-cozinha-equipada.webp 1600w",
+    alt: "Cozinha equipada do flat com geladeira, fogão com forno, pia, armários e mesa de refeições.",
+    focalPoint: "48% 52%",
+    tone: "1",
+  },
+  {
+    id: "flat-integracao",
+    tag: "Planta de 20 m²",
+    title: "Integração prática entre quarto e cozinha",
+    caption: "Circulação funcional pensada para casais e famílias que buscam liberdade na viagem.",
+    src: "/media/fotos-site/flat-integracao-quarto-cozinha.webp",
+    srcSet:
+      "/media/fotos-site/flat-integracao-quarto-cozinha-800.webp 800w, /media/fotos-site/flat-integracao-quarto-cozinha.webp 1600w",
+    alt: "Vista interna do flat mostrando a integração do dormitório com a cozinha equipada.",
+    focalPoint: "52% 52%",
+    tone: "1",
+  },
+  {
+    id: "flat-dormitorio",
+    tag: "Configuração familiar",
+    title: "Camas de casal e solteiro com armário",
+    caption: "Espaço organizado para bagagens e descanso confortável para até quatro hóspedes.",
+    src: "/media/fotos-site/flat-dormitorio-casal-solteiro.webp",
+    srcSet:
+      "/media/fotos-site/flat-dormitorio-casal-solteiro-800.webp 800w, /media/fotos-site/flat-dormitorio-casal-solteiro.webp 1600w",
+    alt: "Dormitório do flat com camas de casal e solteiro e armário.",
+    focalPoint: "56% 52%",
+    tone: "2",
+  },
+  {
+    id: "flat-banheiro",
+    tag: "Privacidade",
+    title: "Banheiro privativo em cada unidade",
+    caption: "Banheiro individual com pia, espelho com armário e acabamento claro.",
+    src: "/media/fotos-site/flat-banheiro-privativo.webp",
+    srcSet:
+      "/media/fotos-site/flat-banheiro-privativo-800.webp 800w, /media/fotos-site/flat-banheiro-privativo.webp 1600w",
+    alt: "Banheiro privativo do flat com pia, espelho e armário.",
+    focalPoint: "54% 52%",
+    tone: "3",
+  },
+];
 
+const FLAT_HIGHLIGHTS = [
+  { label: "Metragem", value: "20 m²" },
+  { label: "Capacidade", value: "2 a 4 pessoas" },
+  { label: "Camas", value: "Casal + solteiro" },
+  { label: "Cozinha", value: "Completa no flat" },
+] as const;
+
+const AMENITY_GROUPS = [
+  {
+    title: "Dormitório e conforto",
+    items: [
+      "Cama de casal e cama de solteiro",
+      "Ar-condicionado split",
+      "Armário para organização de roupas e bagagens",
+      "Sacada / varanda privativa",
+      "Televisão no quarto",
+    ],
+  },
+  {
+    title: "Cozinha equipada",
+    items: [
+      "Fogão e forno",
+      "Geladeira",
+      "Cafeteira",
+      "Pia, bancada e armários",
+      "Utensílios básicos para preparo de refeições",
+    ],
+  },
+  {
+    title: "Banheiro e conectividade",
+    items: [
+      "Banheiro privativo em cada unidade",
+      "Wi-Fi gratuito na propriedade",
+      "Estacionamento na propriedade",
+      "Acesso livre à piscina com hidromassagem",
+      "Acesso ao jardim, churrasqueiras e salão de jogos",
+    ],
+  },
+] as const;
+
+export default function AcomodacoesPage() {
   return (
     <SubpageShell
-      eyebrow={`${RESORT_FACTS.categoriaGoogle} · Flats de 20 m²`}
-      title="Flats, cozinha e lazer na Lagoinha"
-      lead="Flats para 2 a 4 pessoas com cozinha equipada, piscina com hidromassagem e áreas de convivência em Ubatuba."
+      eyebrow={`${RESORT_FACTS.categoriaGoogle} · Praia da Lagoinha, Ubatuba`}
+      title="Flats de 20 m² com cozinha equipada e sacada"
+      lead="Unidades pensadas para casais e famílias de 2 a 4 pessoas que valorizam conforto, autonomia para preparar refeições e acesso direto à piscina com hidromassagem."
       currentPath="/acomodacoes"
       breadcrumbName="Acomodações"
+      hideHeaderCtas
+      heroBadges={["20 m² privativos", "2 a 4 pessoas", "Cozinha equipada", "Ar-condicionado e sacada"]}
+      heroMedia={{
+        src: "/media/fotos-site/flat-quarto-sacada-vista-mar.webp",
+        srcSet:
+          "/media/fotos-site/flat-quarto-sacada-vista-mar-800.webp 800w, /media/fotos-site/flat-quarto-sacada-vista-mar.webp 1600w",
+        alt: "Dormitório do flat de 20 m² no Solar do Forte com cama de casal e sacada aberta para a Lagoinha.",
+        focalPoint: "56% 48%",
+        tone: "2",
+      }}
     >
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-        {suites.map((item) => {
-          const media = MEDIA_SLOTS[item.mediaId];
-          return (
-            <article
-              key={item.id}
-              className="group flex flex-col overflow-hidden rounded-[24px] border border-[var(--border-light)] bg-[var(--bg-page)] transition hover:border-[var(--accent)]"
-            >
-              <div className="h-72 overflow-hidden bg-[var(--bg-dark)] sm:h-80">
-                <MediaSlot
-                  src={media.src}
-                  srcSet={media.srcSet}
-                  sizes="(max-width: 767px) 100vw, 50vw"
-                  alt={media.alt}
-                  placeholderLabel={media.placeholderLabel}
-                  tone={media.tone}
-                  focalPoint={media.focalPoint}
-                  className="transition-transform duration-700 ease-out group-hover:scale-[1.05]"
-                />
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+        {/* Coluna principal estilo Booking.com */}
+        <div className="space-y-10 lg:col-span-8">
+          {/* Galeria / Carrossel moderno de todas as fotos dos flats */}
+          <section aria-label="Galeria de fotos dos flats">
+            <PhotoCarousel
+              photos={FLAT_CAROUSEL_PHOTOS}
+              ariaLabel="Carrossel de fotos internas dos flats de 20 m²"
+            />
+          </section>
+
+          {/* Barra de especificações rápidas */}
+          <section
+            aria-label="Resumo técnico do flat"
+            className="grid grid-cols-2 gap-3 sm:grid-cols-4"
+          >
+            {FLAT_HIGHLIGHTS.map((item) => (
+              <div
+                key={item.label}
+                className="rounded-[18px] border border-[var(--border-light)] bg-[var(--bg-surface)] p-4"
+              >
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
+                  {item.label}
+                </p>
+                <p className="mt-1 font-display text-lg font-medium text-[var(--text-primary)]">
+                  {item.value}
+                </p>
               </div>
-              <div className="flex flex-1 flex-col p-6">
-                <p className="text-sm font-semibold uppercase tracking-wider text-[var(--accent)]">
-                  {item.metragem} · {item.capacidade}
-                </p>
-                <h2 className="mt-1 font-display text-2xl font-medium text-[var(--text-primary)]">
-                  {item.titulo}
-                </h2>
-                <p className="mt-2 text-base leading-relaxed text-[var(--text-secondary)]">
-                  {item.resumo}
-                </p>
-                <Link
-                  href="/galeria"
-                  className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--bg-dark)] px-5 py-2.5 text-sm font-medium text-[var(--text-inverse)] transition hover:bg-[var(--bg-dark-elevated)]"
+            ))}
+          </section>
+
+          {/* Descrição editorial completa */}
+          <section className="space-y-4 border-t border-[var(--border-light)] pt-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+              Sobre a acomodação
+            </p>
+            <h2 className="font-display text-3xl font-medium tracking-[-0.02em] text-[var(--text-primary)]">
+              Autonomia de flat com estrutura completa de lazer
+            </h2>
+            <p className="text-base leading-relaxed text-[var(--text-secondary)]">
+              Os flats do Solar do Forte têm 20 m² bem distribuídos para receber de 2 a 4 hóspedes
+              com praticidade. A planta reúne dormitório climatizado com cama de casal e cama de
+              solteiro, armário, sacada aberta para a brisa da Lagoinha, banheiro privativo e uma
+              cozinha equipada com fogão, forno, geladeira, cafeteira e utensílios básicos.
+            </p>
+            <p className="text-base leading-relaxed text-[var(--text-secondary)]">
+              É o formato ideal para quem viaja em família ou a dois e prefere manter o próprio
+              ritmo — seja preparando um lanche rápido após a praia, aproveitando o espaço de café
+              da manhã na cobertura ou relaxando na piscina com hidromassagem cercada pelo jardim.
+            </p>
+          </section>
+
+          {/* Comodidades estruturadas estilo Booking.com */}
+          <section
+            aria-label="Comodidades completas do flat"
+            className="space-y-6 border-t border-[var(--border-light)] pt-8"
+          >
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+                O que você encontra no flat
+              </p>
+              <h2 className="mt-1 font-display text-3xl font-medium tracking-[-0.02em] text-[var(--text-primary)]">
+                Comodidades da unidade e da propriedade
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+              {AMENITY_GROUPS.map((group) => (
+                <div
+                  key={group.title}
+                  className="rounded-[20px] border border-[var(--border-light)] bg-[var(--bg-surface)] p-5"
                 >
-                  <span>Ver na galeria</span>
-                  <ArrowUpRightIcon size={16} />
-                </Link>
-              </div>
-            </article>
-          );
-        })}
+                  <h3 className="font-display text-lg font-medium text-[var(--text-primary)]">
+                    {group.title}
+                  </h3>
+                  <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {group.items.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <span
+                          aria-hidden="true"
+                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Informações transparentes para planejar a estadia */}
+          <section className="rounded-[22px] border border-[var(--border-light)] bg-[var(--bg-surface)] p-6 sm:p-7">
+            <h2 className="font-display text-2xl font-medium text-[var(--text-primary)]">
+              Antes de reservar sua estadia
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Para garantir total transparência, os valores das diárias variam conforme o período,
+              feriados e número de hóspedes. Ao consultar pelo painel ao lado, nossa equipe confirma
+              na hora a disponibilidade, os horários de check-in e check-out, as condições do café
+              da manhã na cobertura e o que levar para sua hospedagem.
+            </p>
+          </section>
+        </div>
+
+        {/* Coluna lateral fixa: Painel de agendamento */}
+        <div className="lg:sticky lg:top-24 lg:col-span-4">
+          <InlineBookingPanel
+            contextLabel="Flat de 20 m² no Solar do Forte"
+            sourceSection="acomodacoes_booking_panel"
+          />
+        </div>
       </div>
-
-      <section aria-label="Detalhes internos dos flats" className="mt-16 border-t border-[var(--border-light)] pt-14">
-        <div className="max-w-2xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
-            Interior das unidades
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-medium tracking-[-0.02em] text-[var(--text-primary)] sm:text-4xl">
-            Conforto prático dentro de cada flat
-          </h2>
-        </div>
-
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {FLAT_DETAIL_CARDS.map((card) => (
-            <article
-              key={card.title}
-              className="flex flex-col overflow-hidden rounded-[22px] border border-[var(--border-light)] bg-[var(--bg-page)]"
-            >
-              <div className="h-64 overflow-hidden bg-[var(--bg-dark)]">
-                <MediaSlot
-                  src={card.src}
-                  srcSet={card.srcSet}
-                  sizes="(max-width: 767px) 100vw, 33vw"
-                  alt={card.alt}
-                  placeholderLabel={card.label}
-                  tone={card.tone}
-                  focalPoint={card.focalPoint}
-                />
-              </div>
-              <div className="flex flex-1 flex-col p-5">
-                <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
-                  {card.tag}
-                </span>
-                <h3 className="mt-1 font-display text-xl font-medium text-[var(--text-primary)]">
-                  {card.title}
-                </h3>
-                {card.description && (
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                    {card.description}
-                  </p>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
     </SubpageShell>
   );
 }

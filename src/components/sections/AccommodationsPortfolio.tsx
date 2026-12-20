@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ACCOMMODATIONS_DATA, RESORT_FACTS } from "../../config/facts.config";
 import { MEDIA_SLOTS } from "../../config/media.config";
 import { ArrowUpRightIcon, BedSuiteIcon, CompassIcon, MapPinIcon, UtensilsIcon } from "../ui/Icons";
+import { BrandLocationMap } from "../ui/BrandLocationMap";
 import { MediaSlot } from "../ui/MediaSlot";
 import { RichTitle } from "../ui/RichTitle";
 
@@ -398,68 +399,9 @@ export function AccommodationsPortfolio() {
                 </a>
               </div>
 
-            {/* Ilustração vetorial da região; a rota oficial abre no Google Maps */}
-              <div className="relative my-4 flex-1 overflow-hidden rounded-[20px] border border-[var(--border-light)] bg-[var(--bg-page)]">
-                <svg
-                  viewBox="0 0 600 420"
-                  className="h-full w-full"
-                  role="img"
-                  aria-label="Ilustração de localização do Solar do Forte na região da Lagoinha"
-                >
-                  <rect width="600" height="420" style={{ fill: "var(--map-bg)" }} />
-                  <path
-                    d="M0 0 H420 C360 120 340 240 250 320 L0 360 Z"
-                    style={{ fill: "var(--map-land)" }}
-                  />
-                  <path
-                    d="M420 0 H600 V420 H220 C320 310 380 180 420 0 Z"
-                    style={{ fill: "var(--map-sea)" }}
-                  />
-                  <path
-                    d="M0 190 C130 180 210 250 345 235"
-                    fill="none"
-                    style={{ stroke: "var(--map-river)" }}
-                    strokeWidth="16"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M35 0 L105 420"
-                    fill="none"
-                    style={{ stroke: "var(--text-primary)" }}
-                    strokeOpacity="0.22"
-                    strokeWidth="3"
-                    strokeDasharray="6 6"
-                  />
-                  {[
-                    { x: 245, y: 185, label: "Solar do Forte" },
-                    { x: 350, y: 270, label: "Praia da Lagoinha" },
-                  ].map((pin) => (
-                    <g key={pin.label} transform={`translate(${pin.x}, ${pin.y})`}>
-                      <circle
-                        r="8"
-                        style={{ fill: "var(--map-pin)", stroke: "var(--bg-page)" }}
-                        strokeWidth="3"
-                      />
-                      <rect
-                        x="14"
-                        y="-14"
-                        width="156"
-                        height="24"
-                        rx="12"
-                        style={{ fill: "var(--bg-dark)" }}
-                      />
-                      <text
-                        x="22"
-                        y="2"
-                        style={{ fill: "var(--text-inverse)" }}
-                        fontSize="12"
-                        fontFamily="sans-serif"
-                      >
-                        {pin.label}
-                      </text>
-                    </g>
-                  ))}
-                </svg>
+              {/* Mapa real interativo MapLibre nas cores da marca Solar do Forte */}
+              <div className="relative my-4 flex-1">
+                <BrandLocationMap compact heightClassName="min-h-[300px] sm:min-h-[340px]" />
               </div>
 
               <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
