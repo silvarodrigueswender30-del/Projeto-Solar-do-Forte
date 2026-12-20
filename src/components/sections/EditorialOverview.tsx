@@ -18,6 +18,7 @@ export function EditorialOverview() {
   const rootRef = useRef<HTMLElement>(null);
   const photoCardRef = useRef<HTMLDivElement>(null);
   const slot = MEDIA_SLOTS["sec3-editorial"];
+  const nightSlot = MEDIA_SLOTS["sec3-editorial-noite"];
 
   useDesktopGsap(1024, (gsap) => {
     const root = rootRef.current;
@@ -189,16 +190,29 @@ export function EditorialOverview() {
             ref={photoCardRef}
             className="relative aspect-[4/5] w-full overflow-hidden rounded-[20px] bg-[var(--bg-surface)] shadow-sm"
           >
-            <div className="editorial-photo-parallax h-[106%] w-full -translate-y-[3%]">
-              <MediaSlot
-                src={slot.src}
-                srcSet={slot.srcSet}
-                sizes="(max-width: 1023px) 92vw, 360px"
-                alt={slot.alt}
-                placeholderLabel={slot.placeholderLabel}
-                tone={slot.tone}
-                focalPoint={slot.focalPoint}
-              />
+            <div className="editorial-photo-parallax relative h-[106%] w-full -translate-y-[3%]">
+              <div className="absolute inset-0">
+                <MediaSlot
+                  src={slot.src}
+                  srcSet={slot.srcSet}
+                  sizes="(max-width: 1023px) 92vw, 360px"
+                  alt={slot.alt}
+                  placeholderLabel={slot.placeholderLabel}
+                  tone={slot.tone}
+                  focalPoint={slot.focalPoint}
+                />
+              </div>
+              <div className="editorial-night-layer pointer-events-none absolute inset-0" aria-hidden="true">
+                <MediaSlot
+                  src={nightSlot.src}
+                  srcSet={nightSlot.srcSet}
+                  sizes="(max-width: 1023px) 92vw, 360px"
+                  alt=""
+                  placeholderLabel={nightSlot.placeholderLabel}
+                  tone={nightSlot.tone}
+                  focalPoint={nightSlot.focalPoint}
+                />
+              </div>
             </div>
 
             {/* Selo de vidro translúcido na parte inferior da foto */}

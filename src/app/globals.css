@@ -105,6 +105,24 @@ body {
   animation-delay: 140ms;
 }
 
+/* Transição suave dia → noite na seção EditorialOverview (compositor GPU-only) */
+@keyframes editorial-day-night {
+  0%, 20% {
+    opacity: 0;
+  }
+  48%, 70% {
+    opacity: 1;
+  }
+  98%, 100% {
+    opacity: 0;
+  }
+}
+
+.editorial-night-layer {
+  will-change: opacity;
+  animation: editorial-day-night 11s ease-in-out infinite;
+}
+
 /* Marquee GPU continuo */
 @keyframes solar-marquee {
   0% {
@@ -269,6 +287,7 @@ body {
   .preloader-logo-primary,
   .preloader-progress span { animation: none !important; }
   .marquee-track,
+  .editorial-night-layer,
   .hero-line,
   .hero-control-enter,
   .hero-card-zoom {
