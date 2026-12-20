@@ -6,14 +6,12 @@ import { ACCOMMODATIONS_DATA, RESORT_FACTS } from "../../config/facts.config";
 import { MEDIA_SLOTS } from "../../config/media.config";
 import { ArrowUpRightIcon, BedSuiteIcon, CompassIcon, MapPinIcon, UtensilsIcon } from "../ui/Icons";
 import { MediaSlot } from "../ui/MediaSlot";
-import { BookingModal } from "../ui/BookingModal";
 import { RichTitle } from "../ui/RichTitle";
 
 type FilterTab = "todas" | "hotel" | "experiencias";
 
 export function AccommodationsPortfolio() {
   const [filter, setFilter] = useState<FilterTab>("todas");
-  const [bookingOpen, setBookingOpen] = useState(false);
   const rootRef = useRef<HTMLElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
   const gsapRef = useRef<typeof import("gsap").default | null>(null);
@@ -255,8 +253,8 @@ export function AccommodationsPortfolio() {
             >
               {[
                 { id: "todas" as const, label: "Todos os espaços" },
-                { id: "hotel" as const, label: "Flats e cozinha" },
-                { id: "experiencias" as const, label: "Piscina e lazer" },
+                { id: "hotel" as const, label: "Flats e café" },
+                { id: "experiencias" as const, label: "Piscina, lazer e praias" },
               ].map((tab) => {
                 const active = filter === tab.id;
                 return (
@@ -282,88 +280,108 @@ export function AccommodationsPortfolio() {
             </div>
           </div>
 
-          {/* Grid 2 Colunas */}
-          <div className="portfolio-grid-wrap mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-x-5 lg:gap-y-10">
-            {visibleCards.map((item) => {
+          {/* Grid 2 Colunas — Anatomia UX/UI: eixo único à esquerda, proximidade, foto limpa 1:1 e barra inferior de ação */}
+          <div className="portfolio-grid-wrap mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-6">
+            {visibleCards.map((item, idx) => {
               const media = MEDIA_SLOTS[item.mediaId];
+              const hasDual = Boolean(media.secondarySrc);
               return (
                 <article
                   key={item.id}
-                  className="portfolio-card-item group relative h-[370px] overflow-hidden rounded-[16px] bg-[var(--bg-dark-elevated)] sm:h-[520px] lg:h-[600px] lg:rounded-[30px]"
+                  className="portfolio-card-item group relative flex flex-col justify-between rounded-[22px] border border-[var(--borda-card-escuro)] bg-[var(--bg-dark-elevated)] p-5 text-left transition-colors duration-300 hover:border-[rgba(215,180,115,0.42)] sm:p-6 lg:rounded-[28px]"
                 >
-                  <div className="h-full w-full [transition:transform_0.8s_ease] group-hover:scale-[1.04]">
-                    {media.src ? (
-                      <MediaSlot
-                        src={media.src}
-                        srcSet={media.srcSet}
-                        sizes="(max-width: 767px) 100vw, 50vw"
-                        alt={media.alt}
-                        placeholderLabel={media.placeholderLabel}
-                        tone={media.tone}
-                        focalPoint={media.focalPoint}
-                        labelPosition="top-left"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full flex-col items-center justify-start bg-[var(--bg-dark-elevated)] pt-10 text-[var(--text-inverse-muted)] sm:pt-12">
-                        <span className="flex h-24 w-24 items-center justify-center rounded-full border border-white/20 bg-white/5 text-[var(--dourado-areia)] sm:h-28 sm:w-28">
-                          {item.id === "flat" ? <BedSuiteIcon size={42} /> : item.id === "cozinha" ? <UtensilsIcon size={42} /> : <CompassIcon size={42} />}
-                        </span>
-                      </div>
-                    )}
-                  </div>
-
-                  {media.src && <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/82 via-black/45 to-transparent"
-                  />}
-
-                  <Link
-                    href={item.href}
-                    aria-label={`Ver página de ${item.titulo}, fotos em alta resolução e agendamento`}
-                    className="absolute inset-0 z-[5] rounded-[16px] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white lg:rounded-[30px]"
-                  />
-
-                  <button
-                    type="button"
-                    onClick={() => setBookingOpen(true)}
-                    aria-label={`Consulta rápida de disponibilidade para ${item.titulo}`}
-                    className="absolute top-4 right-4 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-[var(--btn-circulo-borda-escuro)] bg-[var(--btn-circulo-escuro)] text-[var(--marfim)] backdrop-blur-sm transition duration-400 group-hover:translate-x-[3px] group-hover:-translate-y-[4px] hover:border-[var(--dourado-areia)] sm:top-6 sm:right-6"
-                  >
-                    <ArrowUpRightIcon size={20} />
-                  </button>
-
-                  <div className="pointer-events-none absolute inset-x-5 bottom-5 z-10 sm:inset-x-7 sm:bottom-7">
-                    <div className="mb-3 flex flex-wrap gap-2">
-                      {item.destaques.map((tag) => (
-                        <span
-                          key={tag}
-                          style={{
-                            backgroundColor: "var(--chip-sobre-escuro)",
-                            borderColor: "var(--chip-borda-escuro)",
-                          }}
-                          className="rounded-full border px-3 py-1 text-sm font-medium text-[var(--marfim)]"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    <h3 className="font-display text-2xl font-medium tracking-tight text-[var(--text-inverse)] sm:text-[28px]">
+                  {/* 1. Cabeçalho agrupado por proximidade (título + subtítulo no mesmo eixo esquerdo) */}
+                  <div className="space-y-1">
+                    <h3 className="font-display text-[22px] leading-tight font-medium tracking-[-0.02em] text-[var(--text-inverse)] sm:text-[26px]">
                       {item.titulo}
                     </h3>
-                    <p className="mt-1.5 max-w-lg text-base leading-relaxed text-[var(--text-inverse-muted)]">
+                    <p className="text-sm leading-snug text-[var(--dourado-areia)]">
+                      {item.subtitulo}
+                    </p>
+                  </div>
+
+                  {/* 2. Palco de imagem 1:1 100% limpo (sem texto nem gradiente bloqueando a foto) */}
+                  <Link
+                    href={item.href}
+                    aria-label={`Ver detalhes de ${item.titulo}`}
+                    className="relative mt-4 block aspect-square w-full overflow-hidden rounded-[16px] bg-[var(--bg-dark)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dourado-areia)] sm:rounded-[20px]"
+                  >
+                    <div className="relative h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+                      {media.src ? (
+                        <>
+                          <div className="absolute inset-0">
+                            <MediaSlot
+                              src={media.src}
+                              srcSet={media.srcSet}
+                              sizes="(max-width: 767px) 92vw, 46vw"
+                              alt={media.alt}
+                              placeholderLabel={media.placeholderLabel}
+                              tone={media.tone}
+                              focalPoint={media.focalPoint}
+                            />
+                          </div>
+                          {hasDual && media.secondarySrc && (
+                            <div
+                              className="editorial-night-layer pointer-events-none absolute inset-0"
+                              style={{ animationDelay: `${idx * -2.2}s` }}
+                              aria-hidden="true"
+                            >
+                              <MediaSlot
+                                src={media.secondarySrc}
+                                srcSet={media.secondarySrcSet}
+                                sizes="(max-width: 767px) 92vw, 46vw"
+                                alt=""
+                                placeholderLabel={media.placeholderLabel}
+                                tone={media.tone}
+                                focalPoint={media.focalPoint}
+                              />
+                            </div>
+                          )}
+                        </>
+                      ) : (
+                        <div className="flex h-full w-full flex-col items-center justify-center bg-[var(--bg-dark)] text-[var(--text-inverse-muted)]">
+                          <span className="flex h-24 w-24 items-center justify-center rounded-full border border-white/20 bg-white/5 text-[var(--dourado-areia)]">
+                            {item.id === "flat" ? <BedSuiteIcon size={42} /> : item.id === "cafe" ? <UtensilsIcon size={42} /> : <CompassIcon size={42} />}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+
+                    {hasDual && item.ambientLabel && (
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute bottom-3 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-[rgba(20,14,10,0.58)] px-3 py-1 text-[11px] font-medium tracking-[0.06em] text-[var(--marfim)] backdrop-blur-md"
+                      >
+                        <span className="h-1.5 w-1.5 rounded-full bg-[var(--ambar-solar)]" />
+                        <span>{item.ambientLabel}</span>
+                        <span className="h-1.5 w-1.5 rounded-full bg-white/55" />
+                      </span>
+                    )}
+                  </Link>
+
+                  {/* 3. Barra inferior: descrição alinhada à esquerda + CTA limpo à direita */}
+                  <div className="mt-4 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+                    <p className="max-w-[38ch] text-sm leading-relaxed text-[var(--text-inverse-muted)]">
                       {item.resumo}
                     </p>
-                    <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--marfim)] underline decoration-[var(--dourado-areia)] underline-offset-4">
-                      <span>Ver fotos e consultar</span>
-                      <ArrowUpRightIcon size={15} className="text-[var(--dourado-areia)]" />
-                    </span>
+                    <Link
+                      href={item.href}
+                      className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-[var(--ambar-solar)] px-5 py-2.5 text-sm font-semibold text-[var(--indigo-noturno)] transition hover:bg-[var(--dourado-areia)]"
+                    >
+                      <span>{item.ctaLabel}</span>
+                      <ArrowUpRightIcon size={15} />
+                    </Link>
                   </div>
                 </article>
               );
             })}
 
-            {/* Card 5: mapa ilustrativo e endereço oficial */}
-            <article className="portfolio-card-item group relative flex h-[370px] flex-col justify-between overflow-hidden rounded-[16px] bg-[var(--bg-surface)] p-6 text-[var(--text-primary)] sm:h-[520px] md:col-span-2 lg:h-[460px] lg:rounded-[30px] lg:p-8">
+            {/* Card final: mapa ilustrativo e endereço oficial (fecha par simétrico quando há nº ímpar de cards) */}
+            <article
+              className={`portfolio-card-item group relative flex flex-col justify-between overflow-hidden rounded-[22px] bg-[var(--bg-surface)] p-5 text-left text-[var(--text-primary)] sm:p-6 lg:rounded-[28px] ${
+                visibleCards.length % 2 === 1 ? "md:col-span-1" : "md:col-span-2 lg:min-h-[420px]"
+              }`}
+            >
               <div className="relative z-10 flex items-center justify-between gap-4">
                 <span className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--bg-page)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] shadow-sm">
                   <MapPinIcon size={17} className="text-[var(--accent)]" />
@@ -499,12 +517,6 @@ export function AccommodationsPortfolio() {
           </div>
         </div>
       </div>
-
-      <BookingModal
-        open={bookingOpen}
-        onClose={() => setBookingOpen(false)}
-        sourceSection="portfolio"
-      />
     </section>
   );
 }

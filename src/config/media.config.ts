@@ -5,6 +5,8 @@ export interface MediaSlotConfig {
   src: string;
   mobileSrc?: string;
   srcSet?: string;
+  secondarySrc?: string;
+  secondarySrcSet?: string;
   sizes?: string;
   poster?: string;
   aspectRatio: string;
@@ -30,6 +32,20 @@ function photo(slug: string) {
   return {
     src: `/media/fotos-site/${slug}.webp`,
     srcSet: `/media/fotos-site/${slug}-800.webp 800w, /media/fotos-site/${slug}.webp 1600w`,
+  };
+}
+
+function squarePhoto(slug: string) {
+  return {
+    src: `/media/fotos-site/${slug}.webp`,
+    srcSet: `/media/fotos-site/${slug}-720.webp 720w, /media/fotos-site/${slug}.webp 1080w`,
+  };
+}
+
+function squareSecondary(slug: string) {
+  return {
+    secondarySrc: `/media/fotos-site/${slug}.webp`,
+    secondarySrcSet: `/media/fotos-site/${slug}-720.webp 720w, /media/fotos-site/${slug}.webp 1080w`,
   };
 }
 
@@ -94,12 +110,24 @@ export const MEDIA_SLOTS: Record<string, MediaSlotConfig> = {
     id: "flat",
     section: "Flat",
     kind: "image",
-    ...photo("flat-dormitorio-casal-solteiro"),
-    aspectRatio: "4 / 5",
-    alt: "Dormitório do flat de 20 m² com cama de casal, cama de solteiro, ar-condicionado e sacada aberta com vista para o mar.",
-    focalPoint: "56% 52%",
+    ...squarePhoto("card-quarto-dia"),
+    ...squareSecondary("card-quarto-noite"),
+    aspectRatio: "1 / 1",
+    alt: "Dormitório do flat de 20 m² com cama de casal, cama de solteiro, ar-condicionado e sacada aberta em luz diurna e noturna.",
+    focalPoint: "50% 50%",
     placeholderLabel: "Flat · 20 m²",
     tone: "2",
+  },
+  cafe: {
+    id: "cafe",
+    section: "Café da Manhã",
+    kind: "image",
+    ...squarePhoto("card-cafe-manha"),
+    aspectRatio: "1 / 1",
+    alt: "Mesa farta de café da manhã na cobertura com frutas, pães, bolos, frios e vista das palmeiras.",
+    focalPoint: "50% 50%",
+    placeholderLabel: "Café da Manhã",
+    tone: "1",
   },
   cozinha: {
     id: "cozinha",
@@ -116,10 +144,11 @@ export const MEDIA_SLOTS: Record<string, MediaSlotConfig> = {
     id: "piscina",
     section: "Piscina",
     kind: "image",
-    ...photo("piscina-hidromassagem-entardecer"),
-    aspectRatio: "4 / 5",
-    alt: "Hidromassagem integrada à piscina ao ar livre com cascata de pedra e jardim ao entardecer.",
-    focalPoint: "42% 56%",
+    ...squarePhoto("card-piscina-dia"),
+    ...squareSecondary("card-piscina-noite"),
+    aspectRatio: "1 / 1",
+    alt: "Piscina ao ar livre com hidromassagem, deck de madeira e serra ao fundo, do entardecer à iluminação noturna.",
+    focalPoint: "50% 50%",
     placeholderLabel: "Piscina com hidro",
     tone: "1",
   },
@@ -127,12 +156,25 @@ export const MEDIA_SLOTS: Record<string, MediaSlotConfig> = {
     id: "lazer",
     section: "Lazer",
     kind: "image",
-    ...photo("lazer-salao-jogos-convivencia"),
-    aspectRatio: "4 / 5",
-    alt: "Espaço coberto de convivência com poltronas, mesas de apoio, sinuca e pingue-pongue junto ao jardim.",
-    focalPoint: "50% 54%",
+    ...squarePhoto("card-jogos-dia"),
+    ...squareSecondary("card-jogos-noite"),
+    aspectRatio: "1 / 1",
+    alt: "Salão de convivência com lounge de vime, mesa de bilhar e pingue-pongue durante o dia e iluminado à noite.",
+    focalPoint: "50% 50%",
     placeholderLabel: "Churrasqueira e jogos",
     tone: "3",
+  },
+  praias: {
+    id: "praias",
+    section: "Praias",
+    kind: "image",
+    ...squarePhoto("card-praia-1"),
+    ...squareSecondary("card-praia-2"),
+    aspectRatio: "1 / 1",
+    alt: "Acesso de madeira para a Praia da Lagoinha e praias preservadas cercadas pela Mata Atlântica no sul de Ubatuba.",
+    focalPoint: "50% 50%",
+    placeholderLabel: "Praias da região",
+    tone: "2",
   },
   "pill-familias": {
     id: "pill-familias",
