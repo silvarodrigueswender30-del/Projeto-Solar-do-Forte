@@ -49,7 +49,8 @@ export function InlineBookingPanel({
     return parts.join(" ");
   }, [checkIn, checkOut, guests, nights, profile, contextLabel]);
 
-  const whatsappHref = buildWhatsAppUrl(whatsappMessage);
+  const whatsappHref = buildWhatsAppUrl(whatsappMessage, "primary");
+  const whatsappSecondaryHref = buildWhatsAppUrl(whatsappMessage, "secondary");
 
   return (
     <aside
@@ -168,7 +169,31 @@ export function InlineBookingPanel({
         </a>
 
         <p className="text-center text-xs text-[var(--text-secondary)]">
-          Atendimento direto com a equipe · {RESORT_FACTS.telefoneExibicao}
+          Atendimento direto:{" "}
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[var(--text-primary)] underline-offset-2 hover:underline"
+          >
+            {RESORT_FACTS.telefoneExibicao}
+          </a>{" "}
+          ou{" "}
+          <a
+            href={whatsappSecondaryHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() =>
+              trackConversionEvent("whatsapp_click", `${sourceSection}_secondary`, {
+                guests,
+                nights,
+                context: contextLabel,
+              })
+            }
+            className="font-semibold text-[var(--text-primary)] underline-offset-2 hover:underline"
+          >
+            {RESORT_FACTS.telefoneSecundarioExibicao}
+          </a>
         </p>
       </div>
 

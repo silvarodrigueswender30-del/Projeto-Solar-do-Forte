@@ -27,7 +27,7 @@ export default function TermosDeUsoPage() {
           <p>
             As datas, valores de diárias, horários de check-in e check-out, condições do café da
             manhã na cobertura e demais detalhes da estadia são confirmados diretamente pela equipe
-            do {RESORT_FACTS.nome} pelo WhatsApp ({RESORT_FACTS.telefoneExibicao}) ou e-mail (
+            do {RESORT_FACTS.nome} pelos WhatsApps ({RESORT_FACTS.telefonesExibicao}) ou e-mail (
             {RESORT_FACTS.emailReservas}).
           </p>
         </section>

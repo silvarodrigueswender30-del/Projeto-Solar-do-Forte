@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { buildWhatsAppUrl, trackConversionEvent } from "../../config/booking.config";
+import { RESORT_FACTS } from "../../config/facts.config";
 import { CloseIcon, WhatsAppIcon } from "./Icons";
 
 interface BookingModalProps {
@@ -27,11 +28,11 @@ export function BookingModal({ open, onClose, sourceSection = "modal" }: Booking
 
   if (!open) return null;
 
-  const waUrl = buildWhatsAppUrl(
-    `Olá. Gostaria de consultar disponibilidade no Solar do Forte${
-      checkIn && checkOut ? ` de ${checkIn} a ${checkOut}` : ""
-    } para ${adults} adulto(s)${children > 0 ? ` e ${children} criança(s)` : ""}.`
-  );
+  const waMessage = `Olá. Gostaria de consultar disponibilidade no Solar do Forte${
+    checkIn && checkOut ? ` de ${checkIn} a ${checkOut}` : ""
+  } para ${adults} adulto(s)${children > 0 ? ` e ${children} criança(s)` : ""}.`;
+  const waUrl = buildWhatsAppUrl(waMessage, "primary");
+  const waSecondaryUrl = buildWhatsAppUrl(waMessage, "secondary");
 
   return (
     <div
@@ -122,11 +123,21 @@ export function BookingModal({ open, onClose, sourceSection = "modal" }: Booking
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackConversionEvent("whatsapp_click", `${sourceSection}_modal`)}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[var(--border-light)] bg-[var(--bg-surface)] px-5 py-3 text-sm font-medium text-[var(--text-primary)] transition hover:opacity-85"
+            onClick={() => trackConversionEvent("whatsapp_click", `${sourceSection}_modal_1`)}
+            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[var(--bg-dark)] px-5 py-3 text-sm font-medium text-[var(--text-inverse)] transition hover:bg-[var(--bg-dark-elevated)]"
+          >
+            <WhatsAppIcon size={18} className="text-[var(--ambar-solar)]" />
+            <span>{RESORT_FACTS.telefoneExibicao}</span>
+          </a>
+          <a
+            href={waSecondaryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackConversionEvent("whatsapp_click", `${sourceSection}_modal_2`)}
+            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border border-[var(--border-light)] bg-[var(--bg-surface)] px-5 py-3 text-sm font-medium text-[var(--text-primary)] transition hover:opacity-85"
           >
             <WhatsAppIcon size={18} className="text-[var(--accent)]" />
-            <span>Consultar valores no WhatsApp</span>
+            <span>{RESORT_FACTS.telefoneSecundarioExibicao}</span>
           </a>
         </div>
       </div>

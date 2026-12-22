@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { RESORT_FACTS } from "../../config/facts.config";
+import { buildWhatsAppUrl } from "../../config/booking.config";
 import { SubpageShell } from "../../components/layout/SubpageShell";
 import { BrandLocationMap } from "../../components/ui/BrandLocationMap";
 import { ArrowUpRightIcon, MapPinIcon } from "../../components/ui/Icons";
@@ -169,6 +170,20 @@ export default function LocalizacaoPage() {
         name: RESORT_FACTS.nome,
         url: SITE_URL,
         telephone: RESORT_FACTS.telefoneE164,
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            telephone: RESORT_FACTS.telefoneE164,
+            contactType: "reservations",
+            availableLanguage: ["Portuguese"],
+          },
+          {
+            "@type": "ContactPoint",
+            telephone: RESORT_FACTS.telefoneSecundarioE164,
+            contactType: "customer service",
+            availableLanguage: ["Portuguese"],
+          },
+        ],
         email: RESORT_FACTS.emailReservas,
         image: `${SITE_URL}/media/fotos-site/vista-aerea-solar-mata-atlantica.webp`,
         address: {
@@ -287,8 +302,25 @@ export default function LocalizacaoPage() {
                     <dd>{RESORT_FACTS.rodoviaReferencia}</dd>
                   </div>
                   <div>
-                    <dt className="font-semibold text-[var(--text-primary)]">Telefone e WhatsApp</dt>
-                    <dd>{RESORT_FACTS.telefoneExibicao}</dd>
+                    <dt className="font-semibold text-[var(--text-primary)]">Telefones e WhatsApp</dt>
+                    <dd className="mt-1 flex flex-col gap-1">
+                      <a
+                        href={buildWhatsAppUrl(undefined, "primary")}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-[var(--text-primary)] underline-offset-2 hover:underline"
+                      >
+                        {RESORT_FACTS.telefoneExibicao} (WhatsApp 1)
+                      </a>
+                      <a
+                        href={buildWhatsAppUrl(undefined, "secondary")}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-[var(--text-primary)] underline-offset-2 hover:underline"
+                      >
+                        {RESORT_FACTS.telefoneSecundarioExibicao} (WhatsApp 2)
+                      </a>
+                    </dd>
                   </div>
                   <div>
                     <dt className="font-semibold text-[var(--text-primary)]">E-mail de reservas</dt>

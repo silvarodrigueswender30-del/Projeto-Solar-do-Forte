@@ -26,7 +26,7 @@ export default function PoliticaPrivacidadePage() {
           </h2>
           <p>
             Este site tem caráter informativo e facilita o contato direto com a equipe do{" "}
-            {RESORT_FACTS.nome} pelo WhatsApp ({RESORT_FACTS.telefoneExibicao}) ou e-mail (
+            {RESORT_FACTS.nome} pelos WhatsApps ({RESORT_FACTS.telefonesExibicao}) ou e-mail (
             {RESORT_FACTS.emailReservas}). Não realizamos cobrança automática nem armazenamento de
             dados de cartão neste site.
           </p>
@@ -50,7 +50,7 @@ export default function PoliticaPrivacidadePage() {
           <p>
             Para solicitar esclarecimentos, correção ou exclusão de dados tratados durante o
             atendimento de reservas, entre em contato pelo e-mail {RESORT_FACTS.emailReservas} ou
-            pelo WhatsApp {RESORT_FACTS.telefoneExibicao}.
+            pelos WhatsApps {RESORT_FACTS.telefonesExibicao}.
           </p>
         </section>
       </div>

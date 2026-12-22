@@ -107,8 +107,29 @@ export function EditorialFooter() {
               <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D7B473]">
                 • ATENDIMENTO DIRETO
               </span>
-              <p className="text-[#F7F1E5]/85">WhatsApp: {RESORT_FACTS.telefoneExibicao}</p>
-              <p className="mt-0.5 text-[#F7F1E5]/75">{RESORT_FACTS.emailReservas}</p>
+              <p className="text-[#F7F1E5]/85">
+                WhatsApp 1:{" "}
+                <a
+                  href={buildWhatsAppUrl(undefined, "primary")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#D4902A] hover:underline"
+                >
+                  {RESORT_FACTS.telefoneExibicao}
+                </a>
+              </p>
+              <p className="mt-0.5 text-[#F7F1E5]/85">
+                WhatsApp 2:{" "}
+                <a
+                  href={buildWhatsAppUrl(undefined, "secondary")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#D4902A] hover:underline"
+                >
+                  {RESORT_FACTS.telefoneSecundarioExibicao}
+                </a>
+              </p>
+              <p className="mt-1 text-[#F7F1E5]/75">{RESORT_FACTS.emailReservas}</p>
               <a
                 href={RESORT_FACTS.redesSociais.instagram}
                 target="_blank"
